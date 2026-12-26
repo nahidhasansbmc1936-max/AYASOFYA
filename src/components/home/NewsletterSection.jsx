@@ -64,7 +64,7 @@ export default function NewsletterSection() {
             <Mail size={32} className="mx-auto mb-3" style={{ color: GOLD }} />
             <h2
               className="text-2xl md:text-3xl font-bold text-white mb-2"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              style={{ fontFamily: "'Open Sans', sans-serif" }}
             >
               Stay Updated
             </h2>

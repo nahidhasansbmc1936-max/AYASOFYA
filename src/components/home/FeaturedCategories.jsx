@@ -24,7 +24,7 @@ export default function FeaturedCategories() {
             <span className="text-xs font-bold uppercase tracking-[0.25em]" style={{ color: GOLD }}>Browse</span>
             <div className="h-0.5 w-12" style={{ background: GOLD }}></div>
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: "'Playfair Display',serif", color: G }}>Shop by Category</h2>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: "'Open Sans',serif", color: G }}>Shop by Category</h2>
           <p className="text-gray-500 text-sm mt-1">Explore our curated collections</p>
         </motion.div>
 

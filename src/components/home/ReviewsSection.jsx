@@ -21,7 +21,7 @@ export default function ReviewsSection() {
             <span className="text-xs font-bold uppercase tracking-[0.25em]" style={{ color: GOLD }}>Testimonials</span>
             <div className="h-0.5 w-12" style={{ background: GOLD }}></div>
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: "'Playfair Display',serif", color: G }}>What Our Customers Say</h2>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: "'Open Sans',serif", color: G }}>What Our Customers Say</h2>
           <p className="text-gray-500 text-sm mt-1">Trusted by thousands of happy customers</p>
           <div className="flex items-center justify-center gap-1 mt-3">
             {[1,2,3,4,5].map(s => <Star key={s} size={16} fill={GOLD} style={{ color: GOLD }} />)}
