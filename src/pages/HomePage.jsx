@@ -3,7 +3,6 @@ import FeaturedCategories from '../components/home/FeaturedCategories';
 import ProductSection from '../components/home/ProductSection';
 import PromoBanner from '../components/home/PromoBanner';
 import ReviewsSection from '../components/home/ReviewsSection';
-import NewsletterSection from '../components/home/NewsletterSection';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
@@ -56,7 +55,6 @@ export default function HomePage() {
       <ProductSection title="Sunnah Collection" subtitle="Authentic Islamic lifestyle products" queryParams={{ category: 'sunnah' }} viewAllUrl="/category/sunnah" bgClass="bg-[#fffbe6]" />
 
       <ReviewsSection />
-      <NewsletterSection />
     </div>
   );
 }
