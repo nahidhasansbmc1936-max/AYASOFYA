@@ -4,16 +4,42 @@ import { ChevronRight } from 'lucide-react';
 import ProductCard from '../product/ProductCard';
 import api from '../../api/axios';
 const G = '#1a3a2a'; const GOLD = '#f5c518';
+const CAT_MAP = {
+  'mens-collection': ['mens-collection','jubba','panjabi','t-shirt','waistcoat','mens-shirt','mens-pants','mens-kurta','mens-perfume','mens-watch','mens-shoes'],
+  'womens-collection': ['womens-collection','abaya','hijab','salat-hijab','womens-three-piece','three-piece','dresses','womens-perfume','womens-watch','womens-shoes'],
+  perfume: ['perfume','premium-perfume','arabic-perfume','mens-perfume','womens-perfume'],
+  watch: ['watch','mens-watch','womens-watch'],
+  sunnah: ['sunnah','sunnah-gift'],
+};
+let cache = null;
+function fetchAll() {
+  if (!cache) cache = api.get('/products?limit=50').then((r) => r.data.products || []).catch(() => []);
+  return cache;
+}
+function filterProducts(all, q) {
+  let list = all;
+  if (q.new_arrival) list = list.filter((p) => p.is_new_arrival);
+  if (q.featured) list = list.filter((p) => p.is_featured);
+  if (q.bestseller) list = list.filter((p) => p.is_bestseller);
+  if (q.offer) list = list.filter((p) => p.sale_price && p.sale_price < p.regular_price);
+  if (q.category) {
+    const slugs = CAT_MAP[q.category] || [q.category];
+    list = list.filter((p) => slugs.includes(p.category_slug));
+  }
+  return list;
+}
 export default function ProductSection({ title, subtitle, queryParams = {}, viewAllUrl = '/shop', limit = 8 }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const queryKey = JSON.stringify(queryParams);
   useEffect(() => {
-    const params = new URLSearchParams({ limit, ...JSON.parse(queryKey) }).toString();
-    api.get(`/products?${params}`)
-      .then((res) => setProducts(res.data.products || []))
-      .catch(() => setProducts([]))
-      .finally(() => setLoading(false));
+    let alive = true;
+    fetchAll().then((all) => {
+      if (!alive) return;
+      setProducts(filterProducts(all, JSON.parse(queryKey)).slice(0, limit));
+      setLoading(false);
+    });
+    return () => { alive = false; };
   }, [queryKey, limit]);
   if (!loading && products.length === 0) return null;
   return (
