@@ -110,7 +110,7 @@ function PromoCards() {
 export default function HomePage() {
   return (
     <div style={{ background: '#f6f1de' }}>
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex gap-4 items-start">
+      <div className="max-w-7xl mx-auto px-4 py-3 sm:py-4 flex gap-4 items-start">
         <Sidebar />
         <main className="flex-1 min-w-0">
           <HeroSlider />
