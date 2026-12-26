@@ -65,7 +65,7 @@ export default function ProductCard({ product, index = 0 }) {
         />
         <div className="absolute inset-x-0 bottom-0 h-2/5" style={{ background: 'linear-gradient(to top, rgba(13,34,24,0.82), rgba(13,34,24,0))' }} />
 
-        <div className="absolute top-4 left-4 flex flex-col gap-2">
+        <div className="absolute top-3 left-3 md:top-4 md:left-4 flex flex-col gap-2">
           {hasDiscount && discount > 0 && (
             <span className="rounded-full px-3 py-1 text-[11px] font-bold" style={{ background: GOLD, color: G }}>{discount}% OFF</span>
           )}
@@ -89,12 +89,12 @@ export default function ProductCard({ product, index = 0 }) {
           </div>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
+        <div className="absolute inset-x-0 bottom-0 p-3.5 md:p-5 flex items-end justify-between gap-2">
           <div className="min-w-0 text-white">
-            <h3 className="font-semibold text-base md:text-lg leading-snug line-clamp-2">{product.name}</h3>
+            <h3 className="font-semibold text-[13px] md:text-lg leading-snug line-clamp-2">{product.name}</h3>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="font-bold text-lg" style={{ color: GOLD }}>{formatPrice(price)}</span>
-              {hasDiscount && <span className="text-sm text-white/70 line-through">{formatPrice(product.regular_price)}</span>}
+              <span className="font-bold text-[15px] md:text-lg whitespace-nowrap" style={{ color: GOLD }}>{formatPrice(price)}</span>
+              {hasDiscount && <span className="text-[11px] md:text-sm text-white/70 line-through whitespace-nowrap">{formatPrice(product.regular_price)}</span>}
             </div>
           </div>
           <button
@@ -102,7 +102,7 @@ export default function ProductCard({ product, index = 0 }) {
             onClick={handleAddToCart}
             disabled={outOfStock}
             aria-label={`Add ${product.name} to cart`}
-            className="shrink-0 w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 disabled:opacity-50"
+            className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 disabled:opacity-50"
             style={{ background: GOLD, color: G }}
           >
             <ShoppingCart size={20} />
