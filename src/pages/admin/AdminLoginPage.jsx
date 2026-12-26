@@ -59,12 +59,7 @@ export default function AdminLoginPage() {
               />
             </svg>
           </div>
-          <h1
-            className="text-2xl font-bold"
-            style={{ fontFamily: "'Open Sans', sans-serif", color: G }}
-          >
-            AYASOFYA Admin
-          </h1>
+          <h1 className="flex items-center justify-center gap-2"><img src="/logo-wordmark.png" alt="AYASOFYA" className="h-7 w-auto" /><span className="text-2xl font-bold" style={{ color: G }}>Admin</span></h1>
           <p className="text-gray-500 text-sm mt-1">Sign in to manage your store</p>
         </div>
 

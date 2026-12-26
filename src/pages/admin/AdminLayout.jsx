@@ -71,12 +71,7 @@ export default function AdminLayout() {
             </svg>
           </div>
           <div>
-            <div
-              className="font-bold text-white leading-tight"
-              style={{ fontFamily: "'Open Sans', sans-serif", fontSize: 17, letterSpacing: '0.06em' }}
-            >
-              AYASOFYA
-            </div>
+            <img src="/logo-wordmark-white.png" alt="AYASOFYA" className="h-5 w-auto" />
             <div className="text-[9px] uppercase tracking-[0.2em] font-semibold" style={{ color: GOLD }}>
               Admin Panel
             </div>
