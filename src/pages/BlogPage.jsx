@@ -9,7 +9,7 @@ export function BlogListPage() {
   useEffect(()=>{api.get('/blog?limit=12').then(res=>setPosts(res.data.posts||[])).finally(()=>setLoading(false));}, []);
   return(
     <div className="min-h-screen bg-white">
-      <div className="py-10 text-white text-center" style={{background:G}}><h1 className="text-3xl font-bold" style={{fontFamily:"'Playfair Display',serif"}}>Blog</h1><p className="mt-1 text-sm" style={{color:'rgba(255,255,255,0.7)'}}>Fashion tips, style guides & more</p></div>
+      <div className="py-10 text-white text-center" style={{background:G}}><h1 className="text-3xl font-bold" style={{fontFamily:"'Open Sans',serif"}}>Blog</h1><p className="mt-1 text-sm" style={{color:'rgba(255,255,255,0.7)'}}>Fashion tips, style guides & more</p></div>
       <div className="max-w-6xl mx-auto px-4 py-10">
         {loading?<div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">{[...Array(6)].map((_,i)=><div key={i} className="h-72 bg-gray-100 rounded-xl animate-pulse"/>)}</div>
         :posts.length===0?<div className="text-center py-16 text-gray-400">No blog posts yet.</div>
@@ -45,7 +45,7 @@ export function BlogPostPage() {
     <div className="min-h-screen bg-white">
       <article className="max-w-3xl mx-auto px-4 py-10">
         {post.category_name&&<span className="text-xs font-semibold uppercase" style={{color:GOLD}}>{post.category_name}</span>}
-        <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mt-2 mb-4" style={{fontFamily:"'Playfair Display',serif"}}>{post.title}</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mt-2 mb-4" style={{fontFamily:"'Open Sans',serif"}}>{post.title}</h1>
         <div className="flex items-center gap-4 text-sm text-gray-400 mb-6">
           {post.author_name&&<span className="flex items-center gap-1"><User size={13}/>{post.author_name}</span>}
           <span className="flex items-center gap-1"><Calendar size={13}/>{formatDate(post.published_at)}</span>

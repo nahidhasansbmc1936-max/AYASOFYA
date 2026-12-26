@@ -22,7 +22,7 @@ export default function TrackOrderPage() {
       <div className="max-w-2xl mx-auto px-4">
         <div className="text-center mb-8">
           <Package size={40} className="mx-auto mb-3" style={{color:G}}/>
-          <h1 className="text-2xl font-bold" style={{fontFamily:"'Playfair Display',serif",color:G}}>Track Your Order</h1>
+          <h1 className="text-2xl font-bold" style={{fontFamily:"'Open Sans',serif",color:G}}>Track Your Order</h1>
           <p className="text-gray-500 text-sm mt-1">Enter your order number to track status</p>
         </div>
         <form onSubmit={track} className="flex gap-3 mb-6">

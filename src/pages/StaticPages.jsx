@@ -12,7 +12,7 @@ export function StaticPage({slug:propSlug}) {
   return(
     <div className="min-h-screen bg-white">
       <div className="py-10 text-white text-center" style={{background:G}}>
-        <h1 className="text-3xl font-bold" style={{fontFamily:"'Playfair Display',serif"}}>{page?.title||slug.replace(/-/g,' ')}</h1>
+        <h1 className="text-3xl font-bold" style={{fontFamily:"'Open Sans',serif"}}>{page?.title||slug.replace(/-/g,' ')}</h1>
       </div>
       <div className="max-w-3xl mx-auto px-4 py-10">
         {page?<div className="prose max-w-none text-gray-700 leading-relaxed" dangerouslySetInnerHTML={{__html:page.content}}/>:<p className="text-gray-400 text-center py-10">Page content coming soon.</p>}
@@ -25,10 +25,10 @@ export function ContactPage() {
   const [form,setForm]=useState({name:'',email:'',phone:'',message:''});const [sent,setSent]=useState(false);
   return(
     <div className="min-h-screen bg-white">
-      <div className="py-10 text-white text-center" style={{background:G}}><h1 className="text-3xl font-bold" style={{fontFamily:"'Playfair Display',serif"}}>Contact Us</h1></div>
+      <div className="py-10 text-white text-center" style={{background:G}}><h1 className="text-3xl font-bold" style={{fontFamily:"'Open Sans',serif"}}>Contact Us</h1></div>
       <div className="max-w-5xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-10">
         <div>
-          <h2 className="text-2xl font-bold mb-6" style={{fontFamily:"'Playfair Display',serif",color:G}}>Get in Touch</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{fontFamily:"'Open Sans',serif",color:G}}>Get in Touch</h2>
           <div className="space-y-4">
             {[{icon:Phone,label:'Phone',val:getSetting('site_phone'),href:`tel:${getSetting('site_phone')}`},{icon:Mail,label:'Email',val:getSetting('site_email'),href:`mailto:${getSetting('site_email')}`}].map(item=>(
               <a key={item.label} href={item.href} className="flex items-center gap-4 p-4 rounded-xl hover:opacity-80 transition-opacity" style={{background:'#fffbe6'}}>
@@ -47,7 +47,7 @@ export function ContactPage() {
             <div className="text-center py-10"><div className="text-5xl mb-4">✉️</div><h3 className="text-xl font-bold mb-2" style={{color:G}}>Message Sent!</h3><p className="text-gray-500 text-sm">We'll get back to you within 24 hours.</p><button onClick={()=>setSent(false)} className="mt-4 text-sm underline" style={{color:G}}>Send another</button></div>
           ):(
             <>
-              <h2 className="text-xl font-bold mb-5" style={{fontFamily:"'Playfair Display',serif",color:G}}>Send a Message</h2>
+              <h2 className="text-xl font-bold mb-5" style={{fontFamily:"'Open Sans',serif",color:G}}>Send a Message</h2>
               <form onSubmit={e=>{e.preventDefault();setSent(true);}} className="space-y-4">
                 {[{k:'name',l:'Full Name',t:'text',r:true},{k:'email',l:'Email',t:'email'},{k:'phone',l:'Phone',t:'tel'}].map(f=>(
                   <div key={f.k}><label className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1 block">{f.l}</label><input type={f.t} required={f.r} value={form[f.k]} onChange={e=>setForm(p=>({...p,[f.k]:e.target.value}))} className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none" onFocus={e=>e.target.style.borderColor=G} onBlur={e=>e.target.style.borderColor='#e5e7eb'}/></div>
@@ -70,7 +70,7 @@ export function AboutPage() {
         <div className="absolute top-0 left-0 w-1.5 h-full" style={{background:`linear-gradient(to bottom, ${GOLD}, transparent)`}}/>
         <div className="relative z-10">
           <div className="flex items-center justify-center gap-3 mb-4"><div className="w-3 h-0.5" style={{background:GOLD}}/><span className="text-xs tracking-[0.3em] uppercase font-bold" style={{color:GOLD}}>Est. 2024</span><div className="w-3 h-0.5" style={{background:GOLD}}/></div>
-          <h1 className="text-4xl font-bold" style={{fontFamily:"'Playfair Display',serif"}}>About AYASOFYA</h1>
+          <h1 className="text-4xl font-bold" style={{fontFamily:"'Open Sans',serif"}}>About AYASOFYA</h1>
           <p className="mt-2" style={{color:'rgba(255,255,255,0.65)'}}>Where Style Meets Elegance</p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export function AboutPage() {
           {[{icon:'🎯',title:'Our Mission',desc:'To provide premium quality fashion products that combine style, comfort and Islamic values.'},{icon:'👁',title:'Our Vision',desc:'To be the most trusted fashion brand for Muslim families in Bangladesh and beyond.'},{icon:'💎',title:'Our Values',desc:'Quality, authenticity, customer satisfaction and honoring Islamic principles.'}].map(item=>(
             <div key={item.title} className="rounded-2xl p-6 text-center" style={{background:'#fffbe6'}}>
               <div className="text-4xl mb-3">{item.icon}</div>
-              <h3 className="font-bold mb-2" style={{fontFamily:"'Playfair Display',serif",color:G}}>{item.title}</h3>
+              <h3 className="font-bold mb-2" style={{fontFamily:"'Open Sans',serif",color:G}}>{item.title}</h3>
               <p className="text-gray-600 text-sm">{item.desc}</p>
             </div>
           ))}

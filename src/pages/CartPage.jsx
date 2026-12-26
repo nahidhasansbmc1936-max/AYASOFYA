@@ -37,7 +37,7 @@ export default function CartPage() {
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: '#fffbe6' }}>
       <div className="text-center">
         <ShoppingBag size={64} className="mx-auto mb-4" style={{ color: '#d1d5db' }} />
-        <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display',serif", color: G }}>Your cart is empty</h2>
+        <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Open Sans',serif", color: G }}>Your cart is empty</h2>
         <p className="text-gray-500 mb-6">Add some products to continue shopping</p>
         <Link to="/shop" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-white hover:opacity-90 transition-opacity" style={{ background: G }}>
           <ShoppingBag size={18} /> Continue Shopping
@@ -49,7 +49,7 @@ export default function CartPage() {
   return (
     <div className="min-h-screen py-8" style={{ background: '#fffbe6' }}>
       <div className="max-w-6xl mx-auto px-4">
-        <h1 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Playfair Display',serif", color: G }}>Shopping Cart ({items.length})</h1>
+        <h1 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Open Sans',serif", color: G }}>Shopping Cart ({items.length})</h1>
         <div className="grid lg:grid-cols-3 gap-6">
           {/* Items */}
           <div className="lg:col-span-2 space-y-3">

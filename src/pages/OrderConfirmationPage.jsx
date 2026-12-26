@@ -19,7 +19,7 @@ export default function OrderConfirmationPage() {
             <motion.div initial={{scale:0}} animate={{scale:1}} transition={{delay:0.2,type:'spring'}}>
               <CheckCircle size={64} className="text-green-500 mx-auto mb-4"/>
             </motion.div>
-            <h1 className="text-2xl md:text-3xl font-bold mb-2" style={{fontFamily:"'Playfair Display',serif",color:G}}>Order Placed Successfully!</h1>
+            <h1 className="text-2xl md:text-3xl font-bold mb-2" style={{fontFamily:"'Open Sans',serif",color:G}}>Order Placed Successfully!</h1>
             <p className="text-gray-500 mb-4">Thank you for shopping with AYASOFYA.</p>
             <div className="inline-flex items-center gap-2 text-white px-6 py-2.5 rounded-xl font-bold text-lg" style={{background:G}}>
               Order #{order.order_number}

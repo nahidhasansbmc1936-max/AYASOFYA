@@ -108,7 +108,7 @@ export default function ShopPage({ title, categorySlug }) {
       {/* Page header */}
       <div className="py-8 text-white" style={{ background: G }}>
         <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: "'Playfair Display',serif" }}>{pageTitle}</h1>
+          <h1 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: "'Open Sans',serif" }}>{pageTitle}</h1>
           <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.7)' }}>{total} products found</p>
         </div>
       </div>

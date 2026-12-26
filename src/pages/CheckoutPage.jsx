@@ -62,7 +62,7 @@ export default function CheckoutPage() {
   return (
     <div className="min-h-screen py-8" style={{ background: '#fffbe6' }}>
       <div className="max-w-5xl mx-auto px-4">
-        <h1 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Playfair Display',serif", color: G }}>Checkout</h1>
+        <h1 className="text-2xl md:text-3xl font-bold mb-6" style={{ fontFamily: "'Open Sans',serif", color: G }}>Checkout</h1>
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="grid lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-5">

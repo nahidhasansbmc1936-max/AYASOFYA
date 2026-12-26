@@ -73,7 +73,7 @@ export default function ProductDetailPage() {
           <div className="space-y-5">
             <div>
               {product.category_name&&<Link to={`/category/${product.category_slug}`} className="text-xs font-semibold uppercase tracking-wider hover:opacity-70" style={{color:G}}>{product.category_name}</Link>}
-              <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mt-1 leading-tight" style={{fontFamily:"'Playfair Display',serif"}}>{product.name}</h1>
+              <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mt-1 leading-tight" style={{fontFamily:"'Open Sans',serif"}}>{product.name}</h1>
               {product.sku&&<p className="text-xs text-gray-400 mt-1">SKU: {product.sku}</p>}
             </div>
             {product.rating_count>0&&(
@@ -183,7 +183,7 @@ export default function ProductDetailPage() {
         {/* Related */}
         {related.length>0&&(
           <div className="mt-10">
-            <h2 className="text-xl md:text-2xl font-bold mb-6" style={{fontFamily:"'Playfair Display',serif",color:G}}>Related Products</h2>
+            <h2 className="text-xl md:text-2xl font-bold mb-6" style={{fontFamily:"'Open Sans',serif",color:G}}>Related Products</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {related.slice(0,4).map((p,i)=><ProductCard key={p.id} product={p} index={i}/>)}
             </div>
