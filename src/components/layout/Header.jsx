@@ -114,14 +114,14 @@ export default function Header() {
       {/* Main header */}
       <header style={{ background: '#fffbe6', borderBottom: '1px solid #eadfbd' }} className={`header-sticky transition-shadow duration-300 ${scrolled ? 'shadow-xl' : ''}`}>
         <div className="max-w-7xl mx-auto px-4 py-3">
-          <div className="flex items-center justify-between gap-4">
+          <div className="relative flex items-center justify-between gap-4">
             {/* Mobile menu */}
             <button className="lg:hidden p-1.5 rounded-lg hover:bg-black/5" style={{ color: G }} onClick={() => setMobileOpen(!mobileOpen)}>
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
 
             {/* Logo — uses uploaded logo_url from settings if available, else SVG fallback */}
-            <Link to="/" className="flex-1 lg:flex-none flex items-center justify-center lg:justify-start min-w-0" aria-label="AYASOFYA home">
+            <Link to="/" className="absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0 flex items-center justify-center min-w-0" aria-label="AYASOFYA home">
               <img src="/logo-wordmark.png" alt="AYASOFYA" className="h-6 sm:h-8 lg:h-9 w-auto max-w-[140px] sm:max-w-none object-contain" />
             </Link>
 
