@@ -8,13 +8,13 @@
   --color-brand-gold-light: #f7d454;
   --color-brand-cream: #fffbe6;
   --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Playfair Display', serif;
+  --font-serif: 'Open Sans', sans-serif;
 }
 
 * { box-sizing: border-box; }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   background-color: #ffffff;
   color: #1a1a1a;
   -webkit-font-smoothing: antialiased;
