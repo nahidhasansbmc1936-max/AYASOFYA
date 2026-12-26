@@ -77,12 +77,12 @@ export default function ProductCard({ product, index = 0 }) {
       </Link>
       <div className="px-3 pb-3 pt-1 mt-auto flex items-stretch gap-2">
         <button type="button" onClick={handleAddToCart} disabled={outOfStock}
-          className="flex-1 min-w-0 h-11 px-2 text-[12px] leading-none font-bold uppercase tracking-wider disabled:opacity-50 flex items-center justify-center gap-2 whitespace-nowrap"
+          className="flex-1 min-w-0 h-11 px-1 text-[11px] sm:text-[12px] leading-none font-bold uppercase tracking-normal sm:tracking-wider disabled:opacity-50 flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap overflow-hidden"
           style={{ background: GOLD, color: G }}>
-          <ShoppingCart size={16} className="shrink-0" /><span>Add to Cart</span>
+          <ShoppingCart size={15} className="shrink-0" /><span>Add to Cart</span>
         </button>
         <button type="button" onClick={handleWishlist} aria-label="Add to wishlist"
-          className="w-11 h-11 shrink-0 border border-[#e8e2cf] flex items-center justify-center">
+          className="w-10 sm:w-11 h-11 shrink-0 border border-[#e8e2cf] flex items-center justify-center">
           <Heart size={16} className={wishlisted ? 'fill-red-500 text-red-500' : 'text-gray-500'} />
         </button>
       </div>
