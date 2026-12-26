@@ -75,30 +75,33 @@ function FeatureStrip() {
 function PromoCards() {
   return (
     <div className="mt-4 space-y-3">
-      <Link to="/offers" className="relative block overflow-hidden bg-white border border-[#e8e2cf]">
-        <img src="/products/premium-leather-shoes.jpg" alt="Fashion sale" className="w-full h-44 sm:h-56 object-cover" />
-        <span className="absolute inset-0 flex flex-col justify-center px-5 sm:px-8" style={{ background: 'linear-gradient(to right, rgba(255,251,230,0.95) 30%, transparent 75%)' }}>
-          <span className="text-2xl sm:text-4xl font-extrabold" style={{ color: G }}>FASHION SALE</span>
-          <span className="text-xs sm:text-sm text-gray-600 mt-1">Shoes, watches and more</span>
-          <span className="mt-3 inline-block w-fit px-4 py-2 text-xs font-bold uppercase" style={{ background: GOLD, color: G }}>Shop Now</span>
+      {/* Wide fashion sale card: text left, photo right, light background */}
+      <Link to="/offers" className="grid grid-cols-5 bg-[#f4f1e6] border border-[#e8e2cf] overflow-hidden">
+        <span className="col-span-2 flex flex-col justify-center px-4 sm:px-8 py-6">
+          <span className="text-2xl sm:text-4xl font-extrabold leading-none" style={{ color: G }}>FASHION<br />SALE</span>
+          <span className="text-[11px] sm:text-sm text-gray-500 mt-2">Premium shoes & more</span>
+          <span className="mt-3 inline-block w-fit px-4 py-2 text-[11px] sm:text-xs font-bold uppercase" style={{ background: GOLD, color: G }}>Shop Now</span>
         </span>
+        <img src="/products/premium-leather-shoes.jpg" alt="Fashion sale" className="col-span-3 w-full h-40 sm:h-56 object-cover" />
       </Link>
-      <div className="grid grid-cols-2 gap-3">
-        <Link to="/category/womens-collection" className="relative block overflow-hidden">
-          <img src="/products/katan-three-piece.jpg" alt="Women's fashion" className="w-full h-44 sm:h-60 object-cover object-top" />
-          <span className="absolute inset-x-0 bottom-0 p-4 text-white" style={{ background: 'linear-gradient(to top, rgba(13,34,24,0.88), transparent)' }}>
-            <span className="block text-base sm:text-2xl font-extrabold">Women's Fashion</span>
-            <span className="text-[11px] sm:text-xs text-white/80">Abaya, Hijab & Three Piece</span>
-            <span className="mt-2 inline-block px-3 py-1.5 text-[11px] font-bold uppercase" style={{ background: GOLD, color: G }}>Shop Now</span>
+      {/* Two half cards: text left, photo right */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <Link to="/category/mens-collection" className="grid grid-cols-5 bg-[#f4f1e6] border border-[#e8e2cf] overflow-hidden">
+          <span className="col-span-2 flex flex-col justify-center px-4 py-5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">Men's</span>
+            <span className="text-xl sm:text-2xl font-extrabold leading-tight" style={{ color: G }}>Fashion</span>
+            <span className="text-[11px] text-gray-500 mt-1">Jubba & Panjabi sale</span>
+            <span className="mt-3 inline-block w-fit px-3 py-1.5 text-[11px] font-bold uppercase text-white" style={{ background: G }}>Shop Now</span>
           </span>
+          <img src="/products/classic-white-panjabi.jpg" alt="Men's fashion" className="col-span-3 w-full h-40 sm:h-48 object-cover object-top" />
         </Link>
-        <Link to="/category/perfume" className="relative block overflow-hidden">
-          <img src="/products/arabic-oud-perfume-50ml.jpg" alt="Perfume collection" className="w-full h-44 sm:h-60 object-cover" />
-          <span className="absolute inset-x-0 bottom-0 p-4 text-white" style={{ background: 'linear-gradient(to top, rgba(13,34,24,0.88), transparent)' }}>
-            <span className="block text-base sm:text-2xl font-extrabold">Perfume</span>
-            <span className="text-[11px] sm:text-xs text-white/80">Arabic Oud & Musk</span>
-            <span className="mt-2 inline-block px-3 py-1.5 text-[11px] font-bold uppercase" style={{ background: GOLD, color: G }}>Shop Now</span>
+        <Link to="/category/womens-collection" className="grid grid-cols-5 bg-[#f4f1e6] border border-[#e8e2cf] overflow-hidden">
+          <span className="col-span-2 flex flex-col justify-center px-4 py-5">
+            <span className="text-xl sm:text-2xl font-extrabold leading-tight" style={{ color: G }}>Abaya</span>
+            <span className="text-[11px] text-gray-500 mt-1">Stylish modest wear</span>
+            <span className="mt-3 inline-block w-fit px-3 py-1.5 text-[11px] font-bold uppercase text-white" style={{ background: G }}>Shop Now</span>
           </span>
+          <img src="/products/luxury-abaya-black.jpg" alt="Abaya collection" className="col-span-3 w-full h-40 sm:h-48 object-cover object-top" />
         </Link>
       </div>
     </div>
