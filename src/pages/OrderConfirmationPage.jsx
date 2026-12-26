@@ -40,7 +40,7 @@ export default function OrderConfirmationPage() {
             <div className="space-y-3">
               {items.map((item,i)=>(
                 <div key={i} className="flex items-center gap-3 py-2 border-b border-gray-50 last:border-0">
-                  <img src={item.image||'/placeholder.jpg'} alt={item.name} className="w-14 h-14 object-cover rounded-lg bg-gray-100"/>
+                  <img src={imgUrl(item.image)} alt={item.name} className="w-14 h-14 object-cover rounded-lg bg-gray-100"/>
                   <div className="flex-1">
                     <p className="font-medium text-sm">{item.name}</p>
                     {Object.entries(item.variations||{}).map(([k,v])=><p key={k} className="text-xs text-gray-400">{k}: {v}</p>)}

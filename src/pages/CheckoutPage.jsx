@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { ShieldCheck } from 'lucide-react';
 import useCartStore from '../store/useCartStore';
 import useAuthStore from '../store/useAuthStore';
-import { formatPrice } from '../utils/format';
+import { formatPrice, imgUrl } from '../utils/format';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 
@@ -15,7 +15,6 @@ const PAYMENTS = [
   { id: 'cod', label: 'Cash on Delivery', icon: '💵', desc: 'Pay when you receive' },
   { id: 'bkash', label: 'bKash', icon: '📱', desc: 'bKash mobile banking' },
   { id: 'nagad', label: 'Nagad', icon: '📲', desc: 'Nagad mobile banking' },
-  { id: 'card', label: 'Card Payment', icon: '💳', desc: 'Visa / Mastercard' },
 ];
 
 export default function CheckoutPage() {
@@ -78,7 +77,7 @@ export default function CheckoutPage() {
                     <input {...register('customer_name', { required: 'Name is required' })} placeholder="Your full name" className={inputClass} style={inputStyle} onFocus={e => e.target.style.borderColor = G} onBlur={e => e.target.style.borderColor = '#e5e7eb'} />
                   </Field>
                   <Field label="Mobile Number *" error={errors.customer_phone?.message}>
-                    <input {...register('customer_phone', { required: 'Phone is required' })} placeholder="01XXXXXXXXX" className={inputClass} style={inputStyle} onFocus={e => e.target.style.borderColor = G} onBlur={e => e.target.style.borderColor = '#e5e7eb'} />
+                    <input {...register('customer_phone', { required: 'Phone is required', pattern: { value: /^(?:\+?880|0)1[3-9]\d{8}$/, message: 'Enter a valid Bangladeshi mobile number' } })} placeholder="01XXXXXXXXX" className={inputClass} style={inputStyle} onFocus={e => e.target.style.borderColor = G} onBlur={e => e.target.style.borderColor = '#e5e7eb'} />
                   </Field>
                   <Field label="Email (optional)">
                     <input {...register('customer_email')} type="email" placeholder="your@email.com" className={`${inputClass} sm:col-span-2`} style={inputStyle} onFocus={e => e.target.style.borderColor = G} onBlur={e => e.target.style.borderColor = '#e5e7eb'} />
@@ -141,7 +140,7 @@ export default function CheckoutPage() {
                 <div className="space-y-3 mb-4">
                   {items.map(item => (
                     <div key={item.key} className="flex gap-3">
-                      <img src={item.image || '/placeholder.jpg'} alt={item.name} className="w-12 h-12 object-cover rounded-lg bg-gray-100 flex-shrink-0" />
+                      <img src={imgUrl(item.image)} alt={item.name} className="w-12 h-12 object-cover rounded-lg bg-gray-100 flex-shrink-0" />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-gray-800 line-clamp-1">{item.name}</p>
                         {Object.entries(item.variations || {}).map(([k, v]) => <p key={k} className="text-xs text-gray-400">{k}: {v}</p>)}

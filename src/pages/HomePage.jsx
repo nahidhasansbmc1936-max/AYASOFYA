@@ -14,10 +14,11 @@ export default function HomePage() {
   return (
     <div>
       <HeroSlider />
-      <PromoBanner />
-      <FeaturedCategories />
 
-      <ProductSection title="New Arrivals" subtitle="Fresh styles just landed" queryParams={{ new_arrival: '1' }} viewAllUrl="/shop?new_arrival=1" />
+      <ProductSection title="New Arrivals" subtitle="Our new arrivals are made to keep you looking your best" queryParams={{ new_arrival: '1' }} viewAllUrl="/shop?new_arrival=1" />
+
+      <FeaturedCategories />
+      <PromoBanner />
 
       <ProductSection title="Best Sellers" subtitle="Most loved by our customers" queryParams={{ bestseller: '1' }} viewAllUrl="/shop?bestseller=1" bgClass="bg-[#fffbe6]" />
 

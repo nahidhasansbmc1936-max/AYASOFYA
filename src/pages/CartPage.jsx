@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Minus, Plus, Trash2, ShoppingBag, Tag, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import useCartStore from '../store/useCartStore';
-import { formatPrice } from '../utils/format';
+import { formatPrice, imgUrl } from '../utils/format';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 
@@ -58,7 +58,7 @@ export default function CartPage() {
                 <motion.div key={item.key} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -100 }}
                   className="bg-white rounded-xl p-4 flex gap-4 shadow-sm">
                   <Link to={`/product/${item.slug}`}>
-                    <img src={item.image || '/placeholder.jpg'} alt={item.name} className="w-20 h-20 md:w-24 md:h-24 object-cover rounded-lg bg-gray-100 flex-shrink-0" />
+                    <img src={imgUrl(item.image)} alt={item.name} className="w-20 h-20 md:w-24 md:h-24 object-cover rounded-lg bg-gray-100 flex-shrink-0" />
                   </Link>
                   <div className="flex-1 min-w-0">
                     <Link to={`/product/${item.slug}`} className="font-semibold text-gray-800 text-sm md:text-base hover:opacity-80 line-clamp-2 block" style={{ color: G }}>{item.name}</Link>
