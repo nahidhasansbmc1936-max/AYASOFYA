@@ -35,9 +35,11 @@ export const getStatusLabel = (status) => {
 export const truncate = (str, n = 80) => str?.length > n ? str.slice(0, n) + '...' : str;
 
 export const imgUrl = (p) => {
-  if (!p) return '/placeholder.jpg';
-  if (p.startsWith('http')) return p;
-  // Both /api/media/img/:id and /uploads/... paths need the backend prefix in production
+  if (!p) return '/placeholder.svg';
+  if (p.startsWith('http') || p.startsWith('data:') || p.startsWith('blob:')) return p;
+  const path = p.startsWith('/') ? p : `/${p}`;
+  // In local development Vite proxies /api and /uploads to localhost:5000.
+  if (import.meta.env.DEV) return path;
   const backend = (import.meta.env.VITE_API_URL || 'https://ayasofya-backend.onrender.com').replace(/\/$/, '');
-  return backend + p;
+  return backend + path;
 };
