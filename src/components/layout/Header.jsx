@@ -121,10 +121,8 @@ export default function Header() {
             </button>
 
             {/* Logo — uses uploaded logo_url from settings if available, else SVG fallback */}
-            <Link to="/" className="flex-shrink-0">
-              {getSetting('logo_url')
-                ? <img src={imgUrl(getSetting('logo_url'))} alt={getSetting('site_name','AYASOFYA')} style={{ height: 40, width: 'auto', objectFit: 'contain' }} />
-                : <AyasofyaLogo />}
+            <Link to="/" className="flex-shrink-0 flex items-center" aria-label="AYASOFYA home">
+              <img src="/logo-wordmark.png" alt="AYASOFYA" className="h-7 sm:h-9 w-auto object-contain" />
             </Link>
 
             {/* Search — desktop */}
@@ -144,52 +142,12 @@ export default function Header() {
 
             {/* Right icons */}
             <div className="flex items-center gap-1 sm:gap-2">
-              {/* Mobile search toggle */}
-              <button className="md:hidden p-2 hover:bg-black/5 rounded-lg" style={{ color: G }} onClick={() => setSearchOpen(!searchOpen)}>
-                <Search size={20} />
-              </button>
 
               {/* Phone */}
               <a href={`tel:${phone}`} className="hidden sm:flex flex-col items-center p-2 hover:bg-black/5 rounded-lg transition-colors" style={{ color: G }}>
                 <Phone size={18} />
                 <span className="text-[10px] font-medium mt-0.5" style={{ color: G }}>Call</span>
               </a>
-
-              {/* Account */}
-              <div className="relative">
-                <button className="flex flex-col items-center p-2 hover:bg-black/5 rounded-lg transition-colors" style={{ color: G }} onClick={() => setAccountOpen(!accountOpen)}>
-                  <User size={20} />
-                  <span className="text-[10px] font-medium mt-0.5 hidden sm:block" style={{ color: G }}>Account</span>
-                </button>
-                {accountOpen && (
-                  <div className="absolute right-0 mt-1 w-48 bg-white rounded-xl shadow-2xl border border-gray-100 z-50 overflow-hidden">
-                    {customer ? (
-                      <>
-                        <div className="px-4 py-3 border-b" style={{ background: '#f0f7f0' }}>
-                          <p className="text-xs text-gray-500">Hello,</p>
-                          <p className="font-bold text-sm truncate" style={{ color: G }}>{customer.name}</p>
-                        </div>
-                        <Link to="/account" className="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">
-                          <User size={14} /> My Account
-                        </Link>
-                        <Link to="/account/orders" className="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">Orders</Link>
-                        <Link to="/account/wishlist" className="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">Wishlist</Link>
-                        <button onClick={() => { logout(); setAccountOpen(false); }} className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 border-t">
-                          <LogOut size={14} /> Sign Out
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <Link to="/login" className="flex items-center gap-2 px-4 py-3 text-sm font-bold hover:bg-gray-50" style={{ color: G }}>Sign In</Link>
-                        <Link to="/register" className="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50">Create Account</Link>
-                        <div className="border-t px-4 py-2.5">
-                          <Link to="/track-order" className="text-xs text-gray-400 hover:text-gray-600">Track Order</Link>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
 
               {/* Wishlist */}
               <Link to={customer ? "/account/wishlist" : "/login"} className="flex flex-col items-center p-2 hover:bg-white/10 rounded-lg transition-colors">
