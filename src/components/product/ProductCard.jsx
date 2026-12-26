@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingCart, Star } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { formatPrice, imgUrl } from '../../utils/format';
 import useCartStore from '../../store/useCartStore';
 import useAuthStore from '../../store/useAuthStore';
@@ -48,11 +47,7 @@ export default function ProductCard({ product, index = 0 }) {
   };
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-      transition={{ duration: 0.35, delay: Math.min(index, 8) * 0.04 }}
-      className="group bg-white border border-[#eee7d2] hover:shadow-lg transition-shadow"
-    >
+    <article className="group bg-white border border-[#eee7d2] hover:shadow-lg transition-shadow flex flex-col">
       <Link to={`/product/${product.slug}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden bg-[#f7f3e6]">
           <img src={imgUrl(images[0])} alt={product.name} loading="lazy"
@@ -80,17 +75,17 @@ export default function ProductCard({ product, index = 0 }) {
           </div>
         </div>
       </Link>
-      <div className="px-3 pb-3 flex gap-2">
+      <div className="px-3 pb-3 pt-1 mt-auto flex items-stretch gap-2">
         <button type="button" onClick={handleAddToCart} disabled={outOfStock}
-          className="flex-1 h-10 text-xs font-bold uppercase tracking-wide disabled:opacity-50 flex items-center justify-center gap-1.5"
+          className="flex-1 h-11 px-2 text-[12px] leading-none font-bold uppercase tracking-wider disabled:opacity-50 flex items-center justify-center gap-2 whitespace-nowrap"
           style={{ background: GOLD, color: G }}>
-          <ShoppingCart size={15} /> Add to Cart
+          <ShoppingCart size={16} className="shrink-0" /><span>Add to Cart</span>
         </button>
         <button type="button" onClick={handleWishlist} aria-label="Add to wishlist"
-          className="w-10 h-10 shrink-0 border border-[#e8e2cf] flex items-center justify-center">
+          className="w-11 h-11 shrink-0 border border-[#e8e2cf] flex items-center justify-center">
           <Heart size={16} className={wishlisted ? 'fill-red-500 text-red-500' : 'text-gray-500'} />
         </button>
       </div>
-    </motion.article>
+    </article>
   );
 }
