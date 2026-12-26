@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<rect width="900" height="1200" fill="#fffbe6"/>
+<circle cx="450" cy="470" r="210" fill="#1a3a2a"/>
+<text x="450" y="555" text-anchor="middle" font-family="Georgia,serif" font-size="230" font-weight="700" fill="#f5c518">A</text>
+<text x="450" y="790" text-anchor="middle" font-family="Georgia,serif" font-size="58" letter-spacing="10" fill="#1a3a2a">AYASOFYA</text>
+<text x="450" y="850" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" letter-spacing="6" fill="#8a7a3a">PHOTO COMING SOON</text>
+</svg>
