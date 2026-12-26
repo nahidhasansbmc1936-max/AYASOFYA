@@ -47,7 +47,7 @@ export default function ProductCard({ product, index = 0 }) {
   };
 
   return (
-    <article className="group bg-white border border-[#eee7d2] hover:shadow-lg transition-shadow flex flex-col">
+    <article className="group w-full min-w-0 overflow-hidden bg-white border border-[#eee7d2] hover:shadow-lg transition-shadow flex flex-col">
       <Link to={`/product/${product.slug}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden bg-[#f7f3e6]">
           <img src={imgUrl(images[0])} alt={product.name} loading="lazy"
@@ -77,7 +77,7 @@ export default function ProductCard({ product, index = 0 }) {
       </Link>
       <div className="px-3 pb-3 pt-1 mt-auto flex items-stretch gap-2">
         <button type="button" onClick={handleAddToCart} disabled={outOfStock}
-          className="flex-1 h-11 px-2 text-[12px] leading-none font-bold uppercase tracking-wider disabled:opacity-50 flex items-center justify-center gap-2 whitespace-nowrap"
+          className="flex-1 min-w-0 h-11 px-2 text-[12px] leading-none font-bold uppercase tracking-wider disabled:opacity-50 flex items-center justify-center gap-2 whitespace-nowrap"
           style={{ background: GOLD, color: G }}>
           <ShoppingCart size={16} className="shrink-0" /><span>Add to Cart</span>
         </button>
