@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="bg-[#f4f1e6] border border-[#e8e2cf] grid grid-cols-5 items-center overflow-hidden">
           <img src="/products/elegant-mens-watch-gold.jpg" alt="" className="col-span-1 w-full h-24 sm:h-32 object-cover hidden sm:block" />
           <div className="col-span-5 sm:col-span-3 text-center px-4 py-5">
-            <p className="flex items-center justify-center gap-2"><img src="/logo-wordmark.png" alt="AYASOFYA" className="h-6 sm:h-8 w-auto" /><span className="text-lg sm:text-2xl font-extrabold" style={{ color: G }}>App</span></p>
+            <p className="flex items-center justify-center"><img src="/logo-wordmark.png" alt="AYASOFYA" className="h-7 sm:h-9 w-auto" /></p>
             <p className="text-[11px] sm:text-xs text-gray-500 mt-1">Download our mobile app and shop easily</p>
             <span className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 text-[11px] font-bold uppercase" style={{ background: GOLD, color: G }}>
               <Smartphone size={14} /> Download App

@@ -121,8 +121,8 @@ export default function Header() {
             </button>
 
             {/* Logo — uses uploaded logo_url from settings if available, else SVG fallback */}
-            <Link to="/" className="flex-shrink-0 flex items-center" aria-label="AYASOFYA home">
-              <img src="/logo-wordmark.png" alt="AYASOFYA" className="h-7 sm:h-9 w-auto object-contain" />
+            <Link to="/" className="flex-1 lg:flex-none flex items-center justify-center lg:justify-start min-w-0" aria-label="AYASOFYA home">
+              <img src="/logo-wordmark.png" alt="AYASOFYA" className="h-6 sm:h-8 lg:h-9 w-auto max-w-[150px] sm:max-w-none object-contain" />
             </Link>
 
             {/* Search — desktop */}
