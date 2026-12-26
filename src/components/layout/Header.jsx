@@ -213,7 +213,7 @@ export default function Header() {
           </div>
 
           {/* Mobile search */}
-          {searchOpen && (
+          {true && (
             <div className="md:hidden mt-3">
               <form onSubmit={handleSearch} className="flex">
                 <input ref={searchRef} type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
