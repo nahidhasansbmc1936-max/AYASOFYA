@@ -53,7 +53,7 @@ export default function ProductSection({ title, subtitle, queryParams = {}, view
         </Link>
       </div>
       {subtitle && <p className="px-3 sm:px-4 pt-2 text-xs text-gray-500">{subtitle}</p>}
-      <div className="p-3 sm:p-4 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3">
+      <div className="p-3 sm:p-4 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 [&>*]:min-w-0">
         {loading
           ? [...Array(4)].map((_, i) => <div key={i} className="aspect-[4/5] bg-[#f3ead2] animate-pulse" />)
           : products.map((product, i) => <ProductCard key={product.id} product={product} index={i} />)}
