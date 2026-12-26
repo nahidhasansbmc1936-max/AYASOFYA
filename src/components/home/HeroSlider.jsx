@@ -1,162 +1,91 @@
-/**
- * AYASOFYA Hero Banner
- * - Pure CSS scale zoom-in / zoom-out animation (no slide, no fade, no movement)
- * - No text/heading overlay on the image
- * - Two centred CTA buttons from banner data (btn1 and btn2)
- * - btn1: button_text / button_url
- * - btn2: heading (text) / subheading (url) — repurposed from unused fields
- * - btn2 shown only when heading is set
- * - Buttons editable from Admin Panel → Banners
- */
-
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import api from '../../api/axios';
 import { imgUrl } from '../../utils/format';
 
-const G    = '#1a3a2a';
+const G = '#1a3a2a';
 const GOLD = '#f5c518';
+const CREAM = '#fffbe6';
 
-/* ─── Fallback slides shown when no banners are saved in the DB ─── */
-const FALLBACK_SLIDES = [
-  {
-    id: 'f1',
-    desktop_image: '',
-    mobile_image: '',
-    bg: `linear-gradient(135deg, ${G} 0%, #2a5c3f 50%, #0d2218 100%)`,
-    button_text: 'OFFER SALE',
-    button_url:  '/offers',
-    heading:     'EID COLLECTION',   // btn2 text
-    subheading:  '/category/cloth',  // btn2 url
-  },
-];
-
+/**
+ * Reference-led hero: huge AYASOFYA wordmark behind the main visual,
+ * curved sweep, small Shop Now pill. Existing AYASOFYA colors are kept.
+ * Main visual priority: admin banner image -> first featured product photo.
+ */
 export default function HeroSlider() {
-  const [slides,   setSlides]   = useState(FALLBACK_SLIDES);
-  const [current,  setCurrent]  = useState(0);
+  const [banner, setBanner] = useState(null);
+  const [productImage, setProductImage] = useState('');
 
-  /* Load banners from backend */
   useEffect(() => {
-    api.get('/settings/banners?type=hero').then(res => {
-      if (res.data.banners?.length) setSlides(res.data.banners);
-    }).catch(() => {});
+    api.get('/settings/banners?type=hero')
+      .then((res) => setBanner(res.data.banners?.find((b) => b.desktop_image || b.mobile_image) || res.data.banners?.[0] || null))
+      .catch(() => {});
+    api.get('/products?featured=1&limit=12')
+      .then((res) => {
+        const withImage = (res.data.products || []).find((p) => Array.isArray(p.images) && p.images[0]);
+        if (withImage) setProductImage(withImage.images[0]);
+      })
+      .catch(() => {});
   }, []);
 
-  /* Auto-advance when multiple slides */
-  useEffect(() => {
-    if (slides.length < 2) return;
-    const t = setInterval(() => setCurrent(c => (c + 1) % slides.length), 7000);
-    return () => clearInterval(t);
-  }, [slides.length]);
-
-  const slide  = slides[current];
-  const btn1   = slide.button_text?.trim();
-  const btn1Url = slide.button_url  || '/';
-  const btn2   = slide.heading?.trim();      // repurposed field
-  const btn2Url = slide.subheading?.trim() || '/'; // repurposed field
-  const bgSrc  = slide.desktop_image ? imgUrl(slide.desktop_image) : null;
-  const bgColor = slide.bg || `linear-gradient(135deg, ${G}, #0d2218)`;
+  const heroImage = banner?.desktop_image || banner?.mobile_image || productImage;
+  const shopUrl = banner?.button_url || '/shop';
 
   return (
-    <>
-      {/* ── Keyframes — injected once, no external dependency ── */}
-      <style>{`
-        @keyframes ayaZoom {
-          0%   { transform: scale(1.00); }
-          50%  { transform: scale(1.10); }
-          100% { transform: scale(1.00); }
-        }
-        .aya-hero-zoom {
-          animation: ayaZoom 12s ease-in-out infinite;
-          transform-origin: center center;
-          will-change: transform;
-        }
-      `}</style>
+    <section className="relative overflow-hidden" style={{ background: `linear-gradient(180deg, ${CREAM} 0%, #f7ecd2 58%, #efe3c2 100%)` }}>
+      {/* Curved sweep, like the reference, in AYASOFYA green/gold */}
+      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-120 560 C 260 180, 760 760, 1120 300 C 1280 100, 1420 80, 1560 170 L1560 0 L-120 0 Z" fill={G} opacity="0.10" />
+        <path d="M-120 620 C 320 250, 820 820, 1180 360 C 1320 180, 1440 150, 1560 230" fill="none" stroke={GOLD} strokeWidth="54" opacity="0.28" />
+      </svg>
 
-      <section
-        className="relative w-full overflow-hidden"
-        style={{ height: 'clamp(360px, 58vw, 700px)' }}
-      >
-        {/* ── Background: ONLY scale zoom, absolutely no position movement ── */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="aya-hero-zoom absolute inset-0">
-            {bgSrc ? (
-              <img
-                src={bgSrc}
-                alt="Hero Banner"
-                className="w-full h-full object-cover object-center"
-                draggable={false}
-              />
-            ) : (
-              <div className="w-full h-full" style={{ background: bgColor }}>
-                {/* Decorative rings */}
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <div className="absolute top-8 right-[8%] w-72 h-72 border rounded-full opacity-10"
-                    style={{ borderColor: GOLD }} />
-                  <div className="absolute top-16 right-[12%] w-52 h-52 border rounded-full opacity-10"
-                    style={{ borderColor: GOLD }} />
-                  <div className="absolute -bottom-16 -left-8 w-80 h-80 border rounded-full opacity-5"
-                    style={{ borderColor: '#fff' }} />
-                  <div className="absolute top-0 left-0 w-1.5 h-full opacity-60"
-                    style={{ background: `linear-gradient(to bottom, ${GOLD}, transparent)` }} />
-                </div>
-              </div>
-            )}
+      <div className="relative max-w-7xl mx-auto px-4 pt-10 md:pt-14 pb-8 md:pb-12 min-h-[560px] md:min-h-[680px]">
+        <p className="relative z-20 text-center text-[11px] md:text-xs font-bold tracking-[0.35em] uppercase" style={{ color: G }}>
+          Premium Fashion &amp; Lifestyle
+        </p>
+
+        {/* Giant wordmark behind the visual */}
+        <h1
+          className="absolute left-1/2 top-[16%] md:top-[13%] -translate-x-1/2 z-0 whitespace-nowrap font-bold leading-none select-none"
+          style={{
+            fontFamily: "'Playfair Display', Georgia, serif",
+            fontSize: 'clamp(64px, 13.5vw, 210px)',
+            letterSpacing: '0.01em',
+            color: G,
+          }}
+        >
+          AYASOFYA
+        </h1>
+
+        {/* Main visual */}
+        <div className="relative z-10 mx-auto mt-24 md:mt-32 w-[min(78vw,430px)] md:w-[460px]">
+          <div className="overflow-hidden shadow-2xl" style={{ borderRadius: '999px 999px 28px 28px', border: `6px solid rgba(255,255,255,0.75)` }}>
+            <img
+              src={imgUrl(heroImage)}
+              alt="AYASOFYA collection"
+              className="w-full aspect-[4/5] object-cover"
+              draggable={false}
+            />
+          </div>
+          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-5 py-2 text-xs md:text-sm font-bold shadow-lg" style={{ background: GOLD, color: G }}>
+            New Collection
           </div>
         </div>
 
-        {/* ── Dark overlay ── */}
-        <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.38)' }} />
-
-        {/* ── TWO CENTRED BUTTONS — no heading, no description ── */}
-        {(btn1 || btn2) && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            {/* gap-4 on all screens — same as before on desktop, wraps nicely on mobile */}
-            <div className="flex flex-col items-center gap-4 px-4 w-full" style={{ maxWidth: 340 }}>
-              {/* Button 1 */}
-              {btn1 && (
-                <Link
-                  to={btn1Url}
-                  className="font-bold tracking-widest uppercase text-center transition-all hover:scale-105 active:scale-95 shadow-lg w-full"
-                  style={{
-                    background: GOLD,
-                    color: G,
-                    padding: 'clamp(10px,2.5vw,14px) clamp(20px,5vw,36px)',
-                    borderRadius: 12,
-                    fontSize: 'clamp(12px, 3vw, 16px)',
-                    letterSpacing: '0.18em',
-                    display: 'block',
-                  }}
-                >
-                  {btn1}
-                </Link>
-              )}
-
-              {/* Button 2 */}
-              {btn2 && (
-                <Link
-                  to={btn2Url}
-                  className="font-bold tracking-widest uppercase text-center transition-all hover:scale-105 active:scale-95 shadow-lg w-full"
-                  style={{
-                    background: 'transparent',
-                    color: '#fff',
-                    border: `2.5px solid ${GOLD}`,
-                    padding: 'clamp(8px,2.5vw,12px) clamp(18px,5vw,34px)',
-                    borderRadius: 12,
-                    fontSize: 'clamp(12px, 3vw, 16px)',
-                    letterSpacing: '0.18em',
-                    display: 'block',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {btn2}
-                </Link>
-              )}
-            </div>
-          </div>
-        )}
-
-      </section>
-    </>
+        <div className="relative z-20 mt-12 flex items-end justify-between gap-6">
+          <Link
+            to={shopUrl}
+            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
+            style={{ background: G }}
+          >
+            Shop Now <ArrowRight size={16} style={{ color: GOLD }} />
+          </Link>
+          <p className="hidden sm:block max-w-[220px] text-right text-xs leading-relaxed" style={{ color: G }}>
+            Step into elegance with AYASOFYA modest fashion.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
