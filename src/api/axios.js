@@ -24,6 +24,27 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
+
+// Product photo fallback: live DB products may have no uploaded image yet.
+// Matching photos shipped with the site in /public/products/<slug>.jpg
+const PRODUCT_PHOTOS = new Set([
+  'premium-katan-jubba','classic-white-panjabi','premium-hijab-set',
+  'rose-musk-perfume-100ml','elegant-mens-watch-gold','sunnah-gift-box',
+  'womens-salat-hijab','katan-three-piece','luxury-abaya-black',
+  'arabic-oud-perfume-50ml','premium-leather-shoes','mens-cotton-t-shirt',
+]);
+function fillProductPhotos(node) {
+  if (Array.isArray(node)) { node.forEach(fillProductPhotos); return; }
+  if (!node || typeof node !== 'object') return;
+  if (node.slug && PRODUCT_PHOTOS.has(node.slug)) {
+    let imgs = node.images;
+    try { imgs = Array.isArray(imgs) ? imgs : JSON.parse(imgs || '[]'); } catch (_) { imgs = []; }
+    if (!imgs.length) node.images = [`/products/${node.slug}.jpg`];
+  }
+  Object.values(node).forEach(fillProductPhotos);
+}
+api.interceptors.response.use((response) => { fillProductPhotos(response.data); return response; });
+
 // Handle 401 — redirect admin to login page
 api.interceptors.response.use(
   (response) => response,
