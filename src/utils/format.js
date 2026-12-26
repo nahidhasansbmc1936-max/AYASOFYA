@@ -38,6 +38,8 @@ export const imgUrl = (p) => {
   if (!p) return '/placeholder.svg';
   if (p.startsWith('http') || p.startsWith('data:') || p.startsWith('blob:')) return p;
   const path = p.startsWith('/') ? p : `/${p}`;
+  // Photos shipped with the site itself stay on the site domain.
+  if (path.startsWith('/products/') || path === '/placeholder.svg') return path;
   // In local development Vite proxies /api and /uploads to localhost:5000.
   if (import.meta.env.DEV) return path;
   const backend = (import.meta.env.VITE_API_URL || 'https://ayasofya-backend.onrender.com').replace(/\/$/, '');
