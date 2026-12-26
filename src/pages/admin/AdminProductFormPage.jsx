@@ -82,14 +82,23 @@ export default function AdminProductFormPage() {
   }, [id]);
 
   const handleImages = (e) => {
-    const files = [...e.target.files];
+    const selected = [...e.target.files];
+    const valid = selected.filter((f) => ['image/jpeg','image/png','image/webp','image/gif'].includes(f.type) && f.size <= 5 * 1024 * 1024);
+    if (valid.length !== selected.length) toast.error('Use JPG, PNG, WebP or GIF images up to 5 MB each');
+    const room = Math.max(0, 10 - existingImages.length - imgFiles.length);
+    const files = valid.slice(0, room);
+    if (valid.length > room) toast.error('Maximum 10 product images');
     setImgFiles((prev) => [...prev, ...files]);
     files.forEach((f) => {
       const r = new FileReader();
       r.onload = (ev) => setImgPreviews((prev) => [...prev, ev.target.result]);
       r.readAsDataURL(f);
     });
+    e.target.value = '';
   };
+
+  const removeExistingImage = (i) => setExistingImages((prev) => prev.filter((_, j) => j !== i));
+  const makeMainImage = (i) => setExistingImages((prev) => [prev[i], ...prev.filter((_, j) => j !== i)]);
 
   const removeNewImage = (i) => {
     setImgPreviews((prev) => prev.filter((_, j) => j !== i));
@@ -106,6 +115,7 @@ export default function AdminProductFormPage() {
         const tagsArr = form.tags.split(',').map((t) => t.trim()).filter(Boolean);
         fd.set('tags', JSON.stringify(tagsArr));
       }
+      fd.append('existing_images', JSON.stringify(existingImages));
       imgFiles.forEach((f) => fd.append('images', f));
 
       if (isEdit) {
@@ -274,8 +284,18 @@ export default function AdminProductFormPage() {
               <div className="flex flex-wrap gap-3 mb-4">
                 {/* Existing images */}
                 {existingImages.map((img, i) => (
-                  <div key={i} className="relative w-20 h-20 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
+                  <div key={img + i} className="relative w-20 h-20 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
                     <img src={imgUrl(img)} alt="" className="w-full h-full object-cover" />
+                    {i === 0 && <span className="absolute bottom-1 left-1 bg-black/70 text-white text-[9px] px-1.5 py-0.5 rounded">MAIN</span>}
+                    {i > 0 && (
+                      <button type="button" onClick={() => makeMainImage(i)} title="Make main photo"
+                        className="absolute bottom-1 left-1 bg-white/90 text-gray-800 text-[9px] font-bold px-1.5 py-0.5 rounded">MAIN?</button>
+                    )}
+                    <button type="button" onClick={() => removeExistingImage(i)} title="Remove photo"
+                      className="absolute top-1 right-1 bg-red-500 text-white rounded-full flex items-center justify-center"
+                      style={{ width: 20, height: 20 }}>
+                      <X size={12} />
+                    </button>
                   </div>
                 ))}
                 {/* New image previews */}
@@ -301,14 +321,14 @@ export default function AdminProductFormPage() {
                   <span className="text-[10px] text-gray-400 text-center">Add Photo</span>
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
                     multiple
                     className="hidden"
                     onChange={handleImages}
                   />
                 </label>
               </div>
-              <p className="text-xs text-gray-400">Tap an image to replace. First image is the main product photo.</p>
+              <p className="text-xs text-gray-400">First image is the main product photo. Use MAIN? to move another photo first, or × to remove it. Maximum 10 photos, 5 MB each.</p>
             </div>
 
             {/* Delivery & Returns */}
