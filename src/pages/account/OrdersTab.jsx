@@ -34,7 +34,7 @@ export default function OrdersTab() {
                   <div className="space-y-2 mb-3">
                     {(order.items||[]).map((item,i)=>(
                       <div key={i} className="flex items-center gap-3">
-                        <img src={item.image||'/placeholder.jpg'} alt={item.name} className="w-10 h-10 object-cover rounded-lg bg-gray-200"/>
+                        <img src={imgUrl(item.image)} alt={item.name} className="w-10 h-10 object-cover rounded-lg bg-gray-200"/>
                         <div className="flex-1"><p className="text-sm font-medium">{item.name}</p><p className="text-xs text-gray-400">Qty: {item.quantity} × {formatPrice(item.price)}</p></div>
                         <p className="text-sm font-bold" style={{color:G}}>{formatPrice(item.total)}</p>
                       </div>
