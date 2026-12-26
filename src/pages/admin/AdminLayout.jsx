@@ -73,7 +73,7 @@ export default function AdminLayout() {
           <div>
             <div
               className="font-bold text-white leading-tight"
-              style={{ fontFamily: "'Playfair Display', serif", fontSize: 17, letterSpacing: '0.06em' }}
+              style={{ fontFamily: "'Open Sans', sans-serif", fontSize: 17, letterSpacing: '0.06em' }}
             >
               AYASOFYA
             </div>
