@@ -53,7 +53,7 @@ function AyasofyaLogo({ size = 'md' }) {
       </div>
       {/* Text */}
       <div className="hidden sm:block">
-        <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: size === 'sm' ? 16 : 20, color: G, letterSpacing: '0.08em', lineHeight: 1.1 }}>
+        <div style={{ fontFamily: "'Open Sans', sans-serif", fontWeight: 700, fontSize: size === 'sm' ? 16 : 20, color: G, letterSpacing: '0.08em', lineHeight: 1.1 }}>
           AYASOFYA
         </div>
         <div style={{ color: GOLD, fontSize: 9, letterSpacing: '0.25em', fontWeight: 600, textTransform: 'uppercase' }}>
