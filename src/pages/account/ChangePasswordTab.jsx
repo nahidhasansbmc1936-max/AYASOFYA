@@ -17,7 +17,7 @@ export default function ChangePasswordTab() {
   const ic="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none";
   return(
     <div className="bg-white rounded-2xl shadow-sm p-6">
-      <h2 className="text-xl font-bold mb-6 flex items-center gap-2" style={{fontFamily:"'Playfair Display',serif",color:G}}><Lock size={20}/>Change Password</h2>
+      <h2 className="text-xl font-bold mb-6 flex items-center gap-2" style={{fontFamily:"'Open Sans',serif",color:G}}><Lock size={20}/>Change Password</h2>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-md">
         {[{n:'current_password',l:'Current Password',r:{required:'Required'}},{n:'new_password',l:'New Password',r:{required:'Required',minLength:{value:6,message:'Min 6 chars'}}},{n:'confirm_password',l:'Confirm New Password',r:{required:'Required'}}].map(f=>(
           <div key={f.n}>

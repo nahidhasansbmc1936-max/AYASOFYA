@@ -17,7 +17,7 @@ export default function ProfileTab() {
   const ic = "w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none";
   return (
     <div className="bg-white rounded-2xl shadow-sm p-6">
-      <h2 className="text-xl font-bold mb-6" style={{ fontFamily: "'Playfair Display',serif", color: G }}>My Profile</h2>
+      <h2 className="text-xl font-bold mb-6" style={{ fontFamily: "'Open Sans',serif", color: G }}>My Profile</h2>
       <form onSubmit={handleSubmit(onSave)} className="space-y-4 max-w-md">
         {[{n:'name',l:'Full Name'},{n:'phone',l:'Phone'},{n:'email',l:'Email',t:'email'}].map(f=>(
           <div key={f.n}>

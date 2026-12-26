@@ -15,7 +15,7 @@ export default function WishlistTab() {
   if(loading) return <div className="bg-white rounded-2xl p-6 animate-pulse"><div className="h-8 bg-gray-100 rounded w-48 mb-6"/><div className="grid grid-cols-2 gap-4">{[...Array(4)].map((_,i)=><div key={i} className="h-48 bg-gray-100 rounded-xl"/>)}</div></div>;
   return (
     <div className="bg-white rounded-2xl shadow-sm p-6">
-      <h2 className="text-xl font-bold mb-6 flex items-center gap-2" style={{fontFamily:"'Playfair Display',serif",color:G}}><Heart size={20} className="text-red-500"/>Wishlist ({items.length})</h2>
+      <h2 className="text-xl font-bold mb-6 flex items-center gap-2" style={{fontFamily:"'Open Sans',serif",color:G}}><Heart size={20} className="text-red-500"/>Wishlist ({items.length})</h2>
       {items.length===0?(
         <div className="text-center py-12"><Heart size={48} className="mx-auto mb-3" style={{color:'#d1d5db'}}/><p className="text-gray-400">Your wishlist is empty</p><Link to="/shop" className="mt-3 inline-block text-white px-6 py-2.5 rounded-xl text-sm font-medium" style={{background:G}}>Explore Products</Link></div>
       ):(

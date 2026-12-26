@@ -32,7 +32,7 @@ export default function RegisterPage() {
           <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style={{ background: GOLD }}>
             <UserPlus size={24} style={{ color: G }} />
           </div>
-          <h1 className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display',serif", color: G }}>Create Account</h1>
+          <h1 className="text-2xl font-bold" style={{ fontFamily: "'Open Sans',serif", color: G }}>Create Account</h1>
           <p className="text-gray-500 text-sm mt-1">Join AYASOFYA for exclusive benefits</p>
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">

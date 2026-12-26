@@ -50,7 +50,7 @@ export default function LoginPage() {
           </div>
           <h1
             className="text-2xl font-bold"
-            style={{ fontFamily: "'Playfair Display', serif", color: G }}
+            style={{ fontFamily: "'Open Sans', sans-serif", color: G }}
           >
             Welcome Back
           </h1>
