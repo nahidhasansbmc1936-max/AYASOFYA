@@ -40,7 +40,7 @@ export default function HeroSlider() {
         <path d="M-120 620 C 320 250, 820 820, 1180 360 C 1320 180, 1440 150, 1560 230" fill="none" stroke={GOLD} strokeWidth="54" opacity="0.28" />
       </svg>
 
-      <div className="relative max-w-7xl mx-auto px-4 pt-10 md:pt-14 pb-8 md:pb-12 min-h-[560px] md:min-h-[680px]">
+      <div className="relative max-w-7xl mx-auto px-4 pt-10 md:pt-14 pb-8 md:pb-12 min-h-[520px] md:min-h-[680px]">
         <p className="relative z-20 text-center text-[11px] md:text-xs font-bold tracking-[0.35em] uppercase" style={{ color: G }}>
           Premium Fashion &amp; Lifestyle
         </p>
@@ -50,7 +50,7 @@ export default function HeroSlider() {
           className="absolute left-1/2 top-[16%] md:top-[13%] -translate-x-1/2 z-0 whitespace-nowrap font-bold leading-none select-none"
           style={{
             fontFamily: "'Playfair Display', Georgia, serif",
-            fontSize: 'clamp(64px, 13.5vw, 210px)',
+            fontSize: 'clamp(52px, 14.5vw, 210px)',
             letterSpacing: '0.01em',
             color: G,
           }}
@@ -59,7 +59,7 @@ export default function HeroSlider() {
         </h1>
 
         {/* Main visual */}
-        <div className="relative z-10 mx-auto mt-24 md:mt-32 w-[min(78vw,430px)] md:w-[460px]">
+        <div className="relative z-10 mx-auto mt-20 md:mt-32 w-[min(72vw,430px)] md:w-[460px]">
           <div className="overflow-hidden shadow-2xl" style={{ borderRadius: '999px 999px 28px 28px', border: `6px solid rgba(255,255,255,0.75)` }}>
             <img
               src={imgUrl(heroImage)}
