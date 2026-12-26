@@ -36,7 +36,7 @@ export default function Footer() {
             </p>
             <div className="space-y-2.5">
               <a href={`tel:${getSetting('site_phone')}`} className="flex items-center gap-2.5 text-sm transition-colors hover:opacity-80" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                <Phone size={13} style={{ color: GOLD, flexShrink: 0 }} /> {getSetting('site_phone', '+880 1700-000000')}
+                <Phone size={13} style={{ color: GOLD, flexShrink: 0 }} /> {getSetting('site_phone', '+880 1609-026928')}
               </a>
               <a href={`mailto:${getSetting('site_email')}`} className="flex items-center gap-2.5 text-sm transition-colors hover:opacity-80" style={{ color: 'rgba(255,255,255,0.75)' }}>
                 <Mail size={13} style={{ color: GOLD, flexShrink: 0 }} /> {getSetting('site_email', 'ayasofyabrand@gmail.com')}

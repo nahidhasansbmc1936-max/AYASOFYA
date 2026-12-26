@@ -53,7 +53,7 @@ function AyasofyaLogo({ size = 'md' }) {
       </div>
       {/* Text */}
       <div className="hidden sm:block">
-        <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: size === 'sm' ? 16 : 20, color: '#fff', letterSpacing: '0.08em', lineHeight: 1.1 }}>
+        <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: size === 'sm' ? 16 : 20, color: G, letterSpacing: '0.08em', lineHeight: 1.1 }}>
           AYASOFYA
         </div>
         <div style={{ color: GOLD, fontSize: 9, letterSpacing: '0.25em', fontWeight: 600, textTransform: 'uppercase' }}>
@@ -97,7 +97,7 @@ export default function Header() {
   };
 
   const cartCount = getItemCount();
-  const phone = getSetting('site_phone', '+880 1700-000000');
+  const phone = getSetting('site_phone', '+880 1609-026928');
 
   return (
     <>
@@ -112,11 +112,11 @@ export default function Header() {
       </div>
 
       {/* Main header */}
-      <header style={{ background: G }} className={`text-white header-sticky transition-shadow duration-300 ${scrolled ? 'shadow-2xl' : ''}`}>
+      <header style={{ background: '#fffbe6', borderBottom: '1px solid #eadfbd' }} className={`header-sticky transition-shadow duration-300 ${scrolled ? 'shadow-xl' : ''}`}>
         <div className="max-w-7xl mx-auto px-4 py-3">
           <div className="flex items-center justify-between gap-4">
             {/* Mobile menu */}
-            <button className="lg:hidden text-white p-1.5 rounded-lg hover:bg-white/10" onClick={() => setMobileOpen(!mobileOpen)}>
+            <button className="lg:hidden p-1.5 rounded-lg hover:bg-black/5" style={{ color: G }} onClick={() => setMobileOpen(!mobileOpen)}>
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
 
@@ -133,10 +133,10 @@ export default function Header() {
                 <input
                   type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Search products, categories..."
-                  className="w-full px-4 py-2.5 text-sm text-gray-800 bg-white rounded-l-lg focus:outline-none"
+                  className="w-full px-4 py-2.5 text-sm text-gray-800 bg-white border border-[#e5d9b8] rounded-l-full focus:outline-none"
                   style={{ '--tw-ring-color': GOLD }}
                 />
-                <button type="submit" style={{ background: GOLD }} className="hover:opacity-90 px-5 py-2.5 rounded-r-lg transition-opacity">
+                <button type="submit" style={{ background: GOLD }} className="hover:opacity-90 px-5 py-2.5 rounded-r-full transition-opacity">
                   <Search size={18} style={{ color: G }} />
                 </button>
               </form>
@@ -145,21 +145,21 @@ export default function Header() {
             {/* Right icons */}
             <div className="flex items-center gap-1 sm:gap-2">
               {/* Mobile search toggle */}
-              <button className="md:hidden p-2 hover:bg-white/10 rounded-lg" onClick={() => setSearchOpen(!searchOpen)}>
+              <button className="md:hidden p-2 hover:bg-black/5 rounded-lg" style={{ color: G }} onClick={() => setSearchOpen(!searchOpen)}>
                 <Search size={20} />
               </button>
 
               {/* Phone */}
-              <a href={`tel:${phone}`} className="hidden sm:flex flex-col items-center p-2 hover:bg-white/10 rounded-lg transition-colors">
+              <a href={`tel:${phone}`} className="hidden sm:flex flex-col items-center p-2 hover:bg-black/5 rounded-lg transition-colors" style={{ color: G }}>
                 <Phone size={18} />
-                <span className="text-[10px] font-medium mt-0.5" style={{ color: GOLD }}>Call</span>
+                <span className="text-[10px] font-medium mt-0.5" style={{ color: G }}>Call</span>
               </a>
 
               {/* Account */}
               <div className="relative">
-                <button className="flex flex-col items-center p-2 hover:bg-white/10 rounded-lg transition-colors" onClick={() => setAccountOpen(!accountOpen)}>
+                <button className="flex flex-col items-center p-2 hover:bg-black/5 rounded-lg transition-colors" style={{ color: G }} onClick={() => setAccountOpen(!accountOpen)}>
                   <User size={20} />
-                  <span className="text-[10px] font-medium mt-0.5 hidden sm:block" style={{ color: GOLD }}>Account</span>
+                  <span className="text-[10px] font-medium mt-0.5 hidden sm:block" style={{ color: G }}>Account</span>
                 </button>
                 {accountOpen && (
                   <div className="absolute right-0 mt-1 w-48 bg-white rounded-xl shadow-2xl border border-gray-100 z-50 overflow-hidden">
@@ -194,11 +194,11 @@ export default function Header() {
               {/* Wishlist */}
               <Link to={customer ? "/account/wishlist" : "/login"} className="flex flex-col items-center p-2 hover:bg-white/10 rounded-lg transition-colors">
                 <Heart size={20} />
-                <span className="text-[10px] font-medium mt-0.5 hidden sm:block" style={{ color: GOLD }}>Wishlist</span>
+                <span className="text-[10px] font-medium mt-0.5 hidden sm:block" style={{ color: G }}>Wishlist</span>
               </Link>
 
               {/* Cart */}
-              <Link to="/cart" className="flex flex-col items-center p-2 hover:bg-white/10 rounded-lg transition-colors relative">
+              <Link to="/cart" className="flex flex-col items-center p-2 hover:bg-black/5 rounded-lg transition-colors relative" style={{ color: G }}>
                 <div className="relative">
                   <ShoppingCart size={22} />
                   {cartCount > 0 && (
@@ -207,7 +207,7 @@ export default function Header() {
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] font-medium mt-0.5 hidden sm:block" style={{ color: GOLD }}>Cart</span>
+                <span className="text-[10px] font-medium mt-0.5 hidden sm:block" style={{ color: G }}>My Cart</span>
               </Link>
             </div>
           </div>
@@ -227,16 +227,16 @@ export default function Header() {
         </div>
 
         {/* Desktop nav */}
-        <nav style={{ background: '#152e22' }} className="hidden lg:block border-t border-white/10">
+        <nav style={{ background: '#fffbe6' }} className="hidden lg:block border-t border-[#eadfbd]">
           <div className="max-w-7xl mx-auto px-4">
-            <ul className="flex items-center">
+            <ul className="flex items-center justify-center">
               {NAV_ITEMS.map(item => (
                 <li key={item.url} className="relative group"
                   onMouseEnter={() => setOpenDropdown(item.url)}
                   onMouseLeave={() => setOpenDropdown(null)}>
                   <Link to={item.url}
                     className="flex items-center gap-1 px-3.5 py-3.5 text-sm font-medium transition-colors whitespace-nowrap"
-                    style={{ color: item.highlight ? GOLD : (location.pathname === item.url ? GOLD : 'rgba(255,255,255,0.88)') }}>
+                    style={{ color: item.highlight ? '#b8860b' : G, fontWeight: location.pathname === item.url ? 800 : 600 }}>
                     {item.label}
                     {item.children && <ChevronDown size={11} className="opacity-60" />}
                   </Link>
