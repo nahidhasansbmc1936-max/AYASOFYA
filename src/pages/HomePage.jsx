@@ -1,59 +1,129 @@
-import HeroSlider from '../components/home/HeroSlider';
-import FeaturedCategories from '../components/home/FeaturedCategories';
-import ProductSection from '../components/home/ProductSection';
-import PromoBanner from '../components/home/PromoBanner';
-import ReviewsSection from '../components/home/ReviewsSection';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ChevronRight, RotateCcw, Truck, BadgePercent, ShieldCheck } from 'lucide-react';
+import HeroSlider from '../components/home/HeroSlider';
+import ProductSection from '../components/home/ProductSection';
+import ReviewsSection from '../components/home/ReviewsSection';
 
-const G = '#1a3a2a';
-const GOLD = '#f5c518';
-
+const G = '#1a3a2a'; const GOLD = '#f5c518';
+const CATS = [
+  ['All Products', '/shop'], ['Clothing', '/category/clothing'],
+  ["Women's Collection", '/category/womens-collection'], ["Men's Collection", '/category/mens-collection'],
+  ['Perfume', '/category/perfume'], ['Watch', '/category/watch'], ['Shoes', '/category/shoes'],
+  ['Sunnah', '/category/sunnah'], ['Offer Sale', '/offers'], ['Blog', '/blog'], ['Contact', '/contact'],
+];
+const HOT = [
+  ['Premium Katan Jubba', '৳1,999', '/products/premium-katan-jubba.jpg', '/product/premium-katan-jubba'],
+  ['Elegant Men\'s Watch - Gold', '৳3,999', '/products/elegant-mens-watch-gold.jpg', '/product/elegant-mens-watch-gold'],
+  ['Luxury Abaya - Black', '৳2,799', '/products/luxury-abaya-black.jpg', '/product/luxury-abaya-black'],
+];
+function Sidebar() {
+  return (
+    <aside className="hidden lg:block w-[240px] shrink-0">
+      <nav className="bg-white border border-[#e8e2cf]">
+        <p className="px-4 py-3 text-sm font-extrabold uppercase text-white" style={{ background: G }}>Categories</p>
+        {CATS.map(([label, url], i) => (
+          <Link key={url} to={url}
+            className={`flex items-center justify-between px-4 py-2.5 text-sm border-b border-[#f3eedd] hover:bg-[#fffbe6] ${i === 0 ? 'font-bold' : 'text-gray-700'}`}
+            style={i === 0 ? { color: G, background: '#fdf3cf' } : {}}>
+            {label} <ChevronRight size={14} className="text-gray-400" />
+          </Link>
+        ))}
+      </nav>
+      <div className="bg-white border border-[#e8e2cf] mt-4">
+        <p className="px-4 py-3 text-sm font-extrabold uppercase" style={{ color: G }}>Hot Deals</p>
+        {HOT.map(([name, price, img, url]) => (
+          <Link key={url} to={url} className="flex gap-3 px-4 py-3 border-t border-[#f3eedd] hover:bg-[#fffbe6]">
+            <img src={img} alt={name} className="w-14 h-16 object-cover object-top" />
+            <span>
+              <span className="block text-[13px] font-medium text-gray-800 leading-snug">{name}</span>
+              <span className="block mt-1 text-sm font-bold" style={{ color: G }}>{price}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+      <Link to="/offers" className="block mt-4 relative overflow-hidden">
+        <img src="/products/luxury-abaya-black.jpg" alt="Special offer" className="w-full h-64 object-cover object-top" />
+        <span className="absolute inset-x-0 bottom-0 p-4 text-white" style={{ background: 'linear-gradient(to top, rgba(13,34,24,0.9), transparent)' }}>
+          <span className="block text-xs font-bold uppercase" style={{ color: GOLD }}>Special Offer</span>
+          <span className="block text-lg font-extrabold">Luxury Abaya</span>
+          <span className="text-sm">৳2,799 <s className="text-white/60">৳3,499</s></span>
+        </span>
+      </Link>
+    </aside>
+  );
+}
+function FeatureStrip() {
+  const items = [
+    [RotateCcw, 'MONEY BACK', '7-day easy return'],
+    [Truck, 'FREE SHIPPING', 'On orders above ৳2,000'],
+    [BadgePercent, 'SPECIAL SALE', 'Up to 40% off selected items'],
+  ];
+  return (
+    <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-3">
+      {items.map(([Icon, title, sub]) => (
+        <div key={title} className="bg-white border border-[#e8e2cf] px-2 py-3 sm:px-4 flex items-center gap-2 sm:gap-3">
+          <Icon size={22} style={{ color: G }} className="shrink-0" />
+          <span className="min-w-0">
+            <span className="block text-[10px] sm:text-xs font-extrabold uppercase" style={{ color: G }}>{title}</span>
+            <span className="block text-[10px] sm:text-xs text-gray-500 truncate">{sub}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+function PromoCards() {
+  return (
+    <div className="mt-4 space-y-3">
+      <Link to="/offers" className="relative block overflow-hidden bg-white border border-[#e8e2cf]">
+        <img src="/products/premium-leather-shoes.jpg" alt="Fashion sale" className="w-full h-44 sm:h-56 object-cover" />
+        <span className="absolute inset-0 flex flex-col justify-center px-5 sm:px-8" style={{ background: 'linear-gradient(to right, rgba(255,251,230,0.95) 30%, transparent 75%)' }}>
+          <span className="text-2xl sm:text-4xl font-extrabold" style={{ color: G }}>FASHION SALE</span>
+          <span className="text-xs sm:text-sm text-gray-600 mt-1">Shoes, watches and more</span>
+          <span className="mt-3 inline-block w-fit px-4 py-2 text-xs font-bold uppercase" style={{ background: GOLD, color: G }}>Shop Now</span>
+        </span>
+      </Link>
+      <div className="grid grid-cols-2 gap-3">
+        <Link to="/category/womens-collection" className="relative block overflow-hidden">
+          <img src="/products/katan-three-piece.jpg" alt="Women's fashion" className="w-full h-44 sm:h-60 object-cover object-top" />
+          <span className="absolute inset-x-0 bottom-0 p-4 text-white" style={{ background: 'linear-gradient(to top, rgba(13,34,24,0.88), transparent)' }}>
+            <span className="block text-base sm:text-2xl font-extrabold">Women's Fashion</span>
+            <span className="text-[11px] sm:text-xs text-white/80">Abaya, Hijab & Three Piece</span>
+            <span className="mt-2 inline-block px-3 py-1.5 text-[11px] font-bold uppercase" style={{ background: GOLD, color: G }}>Shop Now</span>
+          </span>
+        </Link>
+        <Link to="/category/perfume" className="relative block overflow-hidden">
+          <img src="/products/arabic-oud-perfume-50ml.jpg" alt="Perfume collection" className="w-full h-44 sm:h-60 object-cover" />
+          <span className="absolute inset-x-0 bottom-0 p-4 text-white" style={{ background: 'linear-gradient(to top, rgba(13,34,24,0.88), transparent)' }}>
+            <span className="block text-base sm:text-2xl font-extrabold">Perfume</span>
+            <span className="text-[11px] sm:text-xs text-white/80">Arabic Oud & Musk</span>
+            <span className="mt-2 inline-block px-3 py-1.5 text-[11px] font-bold uppercase" style={{ background: GOLD, color: G }}>Shop Now</span>
+          </span>
+        </Link>
+      </div>
+    </div>
+  );
+}
 export default function HomePage() {
   return (
-    <div>
-      <HeroSlider />
-
-      <ProductSection title="New Arrivals" subtitle="Our new arrivals are made to keep you looking your best" queryParams={{ new_arrival: '1' }} viewAllUrl="/shop?new_arrival=1" />
-
-      <FeaturedCategories />
-      <PromoBanner />
-
-      <ProductSection title="Best Sellers" subtitle="Most loved by our customers" queryParams={{ bestseller: '1' }} viewAllUrl="/shop?bestseller=1" bgClass="bg-[#fffbe6]" />
-
-      {/* Offer banner */}
-      <section className="py-10">
-        <div className="max-w-7xl mx-auto px-4">
-          <motion.div initial={{ opacity: 0, scale: 0.98 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-            className="rounded-2xl overflow-hidden relative" style={{ background: `linear-gradient(135deg, ${G} 0%, #0d2218 60%, #2a5c3f 100%)`, minHeight: 200 }}>
-            <div className="absolute inset-0 overflow-hidden">
-              <div className="absolute top-4 right-10 w-48 h-48 border rounded-full" style={{ borderColor: `${GOLD}25` }}></div>
-              <div className="absolute -bottom-10 -left-10 w-64 h-64 border rounded-full" style={{ borderColor: 'rgba(255,255,255,0.08)' }}></div>
-              <div className="absolute top-0 left-0 w-1.5 h-full opacity-80" style={{ background: `linear-gradient(to bottom, ${GOLD}, transparent)` }}></div>
-            </div>
-            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 px-8 md:px-12 py-10">
-              <div>
-                <span className="inline-block text-xs font-bold tracking-wider uppercase px-3 py-1 rounded mb-3" style={{ background: GOLD, color: G }}>Limited Time Offer</span>
-                <h2 className="text-white text-2xl md:text-4xl font-bold leading-tight" style={{ fontFamily: "'Playfair Display',serif" }}>
-                  Up to <span style={{ color: GOLD }}>40% OFF</span><br />on Selected Items
-                </h2>
-                <p className="mt-2 text-sm" style={{ color: 'rgba(255,255,255,0.65)' }}>Don't miss our biggest sale of the season</p>
-              </div>
-              <Link to="/offers" className="flex-shrink-0 font-bold px-8 py-4 rounded-xl text-sm tracking-wider uppercase transition-all hover:scale-105 shadow-lg" style={{ background: GOLD, color: G }}>
-                SHOP NOW
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      <ProductSection title="Special Offers" subtitle="Exclusive deals just for you" queryParams={{ offer: '1' }} viewAllUrl="/offers" />
-      <ProductSection title="Women's Collection" subtitle="Modest fashion, maximum elegance" queryParams={{ category: 'womens-collection' }} viewAllUrl="/category/womens-collection" bgClass="bg-[#fffbe6]" />
-      <ProductSection title="Men's Collection" subtitle="Style for every occasion" queryParams={{ category: 'mens-collection' }} viewAllUrl="/category/mens-collection" />
-      <ProductSection title="Perfume Collection" subtitle="Arabic & Premium fragrances" queryParams={{ category: 'perfume' }} viewAllUrl="/category/perfume" bgClass="bg-[#fffbe6]" />
-      <ProductSection title="Watch Collection" subtitle="Timeless elegance on your wrist" queryParams={{ category: 'watch' }} viewAllUrl="/category/watch" />
-      <ProductSection title="Sunnah Collection" subtitle="Authentic Islamic lifestyle products" queryParams={{ category: 'sunnah' }} viewAllUrl="/category/sunnah" bgClass="bg-[#fffbe6]" />
-
+    <div style={{ background: '#f6f1de' }}>
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex gap-4 items-start">
+        <Sidebar />
+        <main className="flex-1 min-w-0">
+          <HeroSlider />
+          <FeatureStrip />
+          <ProductSection title="New Products" queryParams={{ new_arrival: '1' }} viewAllUrl="/shop?new_arrival=1" />
+          <PromoCards />
+          <ProductSection title="Featured Products" queryParams={{ featured: '1' }} viewAllUrl="/shop" />
+          <ProductSection title="Best Sellers" queryParams={{ bestseller: '1' }} viewAllUrl="/shop?bestseller=1" />
+          <ProductSection title="Women's Collection" queryParams={{ category: 'womens-collection' }} viewAllUrl="/category/womens-collection" />
+          <ProductSection title="Men's Collection" queryParams={{ category: 'mens-collection' }} viewAllUrl="/category/mens-collection" />
+          <div className="mt-4 bg-white border border-[#e8e2cf] px-4 py-4 flex items-center gap-3">
+            <ShieldCheck size={26} style={{ color: G }} />
+            <p className="text-xs sm:text-sm text-gray-600"><b style={{ color: G }}>Cash on Delivery</b> available all over Bangladesh. Pay when you receive your order.</p>
+          </div>
+        </main>
+      </div>
       <ReviewsSection />
     </div>
   );
