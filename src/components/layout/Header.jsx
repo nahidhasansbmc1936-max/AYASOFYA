@@ -226,7 +226,7 @@ export default function Header() {
           <div className="relative w-[85%] max-w-sm h-full bg-white shadow-2xl overflow-y-auto flex flex-col">
             {/* Drawer header */}
             <div style={{ background: G }} className="px-4 py-4 flex justify-between items-center flex-shrink-0">
-              <AyasofyaLogo size="sm" />
+              <img src="/logo-wordmark.png" alt="AYASOFYA" className="h-6 w-auto" />
               <button onClick={() => setMobileOpen(false)} className="text-white p-1"><X size={22} /></button>
             </div>
             {customer && (

@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="bg-[#f4f1e6] border border-[#e8e2cf] grid grid-cols-5 items-center overflow-hidden">
           <img src="/products/elegant-mens-watch-gold.jpg" alt="" className="col-span-1 w-full h-24 sm:h-32 object-cover hidden sm:block" />
           <div className="col-span-5 sm:col-span-3 text-center px-4 py-5">
-            <p className="text-lg sm:text-2xl font-extrabold" style={{ color: G }}>AYASOFYA App</p>
+            <p className="flex items-center justify-center gap-2"><img src="/logo-wordmark.png" alt="AYASOFYA" className="h-6 sm:h-8 w-auto" /><span className="text-lg sm:text-2xl font-extrabold" style={{ color: G }}>App</span></p>
             <p className="text-[11px] sm:text-xs text-gray-500 mt-1">Download our mobile app and shop easily</p>
             <span className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 text-[11px] font-bold uppercase" style={{ background: GOLD, color: G }}>
               <Smartphone size={14} /> Download App
@@ -30,14 +30,14 @@ export default function Footer() {
         </div>
         {/* Brand strip */}
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-4 text-gray-400 font-extrabold tracking-widest text-xs sm:text-sm uppercase">
-          <span>AYASOFYA</span><span>Jubba</span><span>Panjabi</span><span>Hijab</span><span>Abaya</span><span>Perfume</span><span>Watch</span>
+          <img src="/logo-wordmark.png" alt="AYASOFYA" className="h-4 w-auto opacity-70" /><span>Jubba</span><span>Panjabi</span><span>Hijab</span><span>Abaya</span><span>Perfume</span><span>Watch</span>
         </div>
       </div>
       {/* Dark footer */}
       <div style={{ background: '#0d2218' }} className="text-white">
         <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="col-span-2 lg:col-span-1">
-            <p className="text-2xl font-extrabold">Aya<span style={{ color: GOLD }}>sofya</span></p>
+            <img src="/logo-wordmark-white.png" alt="AYASOFYA" className="h-8 w-auto" />
             <p className="mt-3 text-xs leading-relaxed text-white/60">
               Email: {email}<br />WhatsApp: {phone}<br />{getSetting('site_address', 'Dhaka, Bangladesh')}
             </p>
