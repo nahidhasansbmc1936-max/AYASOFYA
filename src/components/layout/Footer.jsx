@@ -18,7 +18,7 @@ export default function Footer() {
       {/* App banner */}
       <div className="max-w-7xl mx-auto px-3 sm:px-4">
         <div className="bg-[#f4f1e6] border border-[#e8e2cf] grid grid-cols-5 items-center overflow-hidden">
-          <img src="/products/elegant-mens-watch-gold.jpg" alt="" className="col-span-1 w-full h-24 sm:h-32 object-cover hidden sm:block" />
+          <img src="/products/elegant-mens-watch-gold.webp" alt="" className="col-span-1 w-full h-24 sm:h-32 object-cover hidden sm:block" />
           <div className="col-span-5 sm:col-span-3 text-center px-4 py-5">
             <p className="flex items-center justify-center"><img src="/logo-wordmark.png" alt="AYASOFYA" className="h-7 sm:h-9 w-auto" /></p>
             <p className="text-[11px] sm:text-xs text-gray-500 mt-1">Download our mobile app and shop easily</p>
@@ -26,7 +26,7 @@ export default function Footer() {
               <Smartphone size={14} /> Download App
             </span>
           </div>
-          <img src="/products/rose-musk-perfume-100ml.jpg" alt="" className="col-span-1 w-full h-24 sm:h-32 object-cover hidden sm:block" />
+          <img src="/products/rose-musk-perfume-100ml.webp" alt="" className="col-span-1 w-full h-24 sm:h-32 object-cover hidden sm:block" />
         </div>
         {/* Brand strip */}
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-4 text-gray-400 font-extrabold tracking-widest text-xs sm:text-sm uppercase">
