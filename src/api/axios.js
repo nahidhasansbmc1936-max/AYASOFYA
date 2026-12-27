@@ -39,7 +39,7 @@ function fillProductPhotos(node) {
   if (node.slug && PRODUCT_PHOTOS.has(node.slug)) {
     let imgs = node.images;
     try { imgs = Array.isArray(imgs) ? imgs : JSON.parse(imgs || '[]'); } catch (_) { imgs = []; }
-    if (!imgs.length) node.images = [`/products/${node.slug}.jpg`];
+    if (!imgs.length) node.images = [`/products/${node.slug}.webp`];
   }
   Object.values(node).forEach(fillProductPhotos);
 }
