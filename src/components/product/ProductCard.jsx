@@ -50,7 +50,7 @@ export default function ProductCard({ product, index = 0 }) {
     <article className="group w-full min-w-0 overflow-hidden bg-white border border-[#eee7d2] hover:shadow-lg transition-shadow flex flex-col">
       <Link to={`/product/${product.slug}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden bg-[#f7f3e6]">
-          <img src={imgUrl(images[0])} alt={product.name} loading="lazy"
+          <img src={imgUrl(images[0] || (product.slug ? `/products/${product.slug}.webp` : ''))} alt={product.name} loading="lazy"
             className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
           {hasDiscount && discount > 0 && (
             <span className="absolute top-0 left-0 px-2 py-1 text-[10px] font-bold" style={{ background: GOLD, color: G }}>-{discount}%</span>
