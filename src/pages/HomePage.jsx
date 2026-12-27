@@ -12,9 +12,9 @@ const CATS = [
   ['Sunnah', '/category/sunnah'], ['Offer Sale', '/offers'], ['Blog', '/blog'], ['Contact', '/contact'],
 ];
 const HOT = [
-  ['Premium Katan Jubba', '৳1,999', '/products/premium-katan-jubba.jpg', '/product/premium-katan-jubba'],
-  ['Elegant Men\'s Watch - Gold', '৳3,999', '/products/elegant-mens-watch-gold.jpg', '/product/elegant-mens-watch-gold'],
-  ['Luxury Abaya - Black', '৳2,799', '/products/luxury-abaya-black.jpg', '/product/luxury-abaya-black'],
+  ['Premium Katan Jubba', '৳1,999', '/products/premium-katan-jubba.webp', '/product/premium-katan-jubba'],
+  ['Elegant Men\'s Watch - Gold', '৳3,999', '/products/elegant-mens-watch-gold.webp', '/product/elegant-mens-watch-gold'],
+  ['Luxury Abaya - Black', '৳2,799', '/products/luxury-abaya-black.webp', '/product/luxury-abaya-black'],
 ];
 function Sidebar() {
   return (
@@ -42,7 +42,7 @@ function Sidebar() {
         ))}
       </div>
       <Link to="/offers" className="block mt-4 relative overflow-hidden">
-        <img src="/products/luxury-abaya-black.jpg" alt="Special offer" className="w-full h-64 object-cover object-top" />
+        <img src="/products/luxury-abaya-black.webp" alt="Special offer" className="w-full h-64 object-cover object-top" />
         <span className="absolute inset-x-0 bottom-0 p-4 text-white" style={{ background: 'linear-gradient(to top, rgba(13,34,24,0.9), transparent)' }}>
           <span className="block text-xs font-bold uppercase" style={{ color: GOLD }}>Special Offer</span>
           <span className="block text-lg font-extrabold">Luxury Abaya</span>
@@ -82,7 +82,7 @@ function PromoCards() {
           <span className="text-[11px] sm:text-sm text-gray-500 mt-2">Premium shoes & more</span>
           <span className="mt-3 inline-block w-fit px-4 py-2 text-[11px] sm:text-xs font-bold uppercase" style={{ background: GOLD, color: G }}>Shop Now</span>
         </span>
-        <img src="/products/premium-leather-shoes.jpg" alt="Fashion sale" className="col-span-3 w-full h-40 sm:h-56 object-cover" />
+        <img src="/products/premium-leather-shoes.webp" alt="Fashion sale" className="col-span-3 w-full h-40 sm:h-56 object-cover" />
       </Link>
       {/* Two half cards: text left, photo right */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -93,7 +93,7 @@ function PromoCards() {
             <span className="text-[11px] text-gray-500 mt-1">Jubba & Panjabi sale</span>
             <span className="mt-3 inline-block w-fit px-3 py-1.5 text-[11px] font-bold uppercase text-white" style={{ background: G }}>Shop Now</span>
           </span>
-          <img src="/products/classic-white-panjabi.jpg" alt="Men's fashion" className="col-span-3 w-full h-40 sm:h-48 object-cover object-top" />
+          <img src="/products/classic-white-panjabi.webp" alt="Men's fashion" className="col-span-3 w-full h-40 sm:h-48 object-cover object-top" />
         </Link>
         <Link to="/category/womens-collection" className="grid grid-cols-5 bg-[#f4f1e6] border border-[#e8e2cf] overflow-hidden">
           <span className="col-span-2 flex flex-col justify-center px-4 py-5">
@@ -101,7 +101,7 @@ function PromoCards() {
             <span className="text-[11px] text-gray-500 mt-1">Stylish modest wear</span>
             <span className="mt-3 inline-block w-fit px-3 py-1.5 text-[11px] font-bold uppercase text-white" style={{ background: G }}>Shop Now</span>
           </span>
-          <img src="/products/luxury-abaya-black.jpg" alt="Abaya collection" className="col-span-3 w-full h-40 sm:h-48 object-cover object-top" />
+          <img src="/products/luxury-abaya-black.webp" alt="Abaya collection" className="col-span-3 w-full h-40 sm:h-48 object-cover object-top" />
         </Link>
       </div>
     </div>
