@@ -8,6 +8,7 @@ import useAuthStore from '../store/useAuthStore';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 import ProductCard from '../components/product/ProductCard';
+import { FALLBACK_PRODUCTS } from '../data/fallbackProducts';
 const G='#1a3a2a';const GOLD='#f5c518';
 export default function ProductDetailPage() {
   const {slug}=useParams();const navigate=useNavigate();
@@ -16,8 +17,11 @@ export default function ProductDetailPage() {
   const [selectedVariations,setSelectedVariations]=useState({});const [activeTab,setActiveTab]=useState('description');const [wishlisted,setWishlisted]=useState(false);
   const {addItem}=useCartStore();const {customer}=useAuthStore();
   useEffect(()=>{
-    setLoading(true);setActiveImg(0);setQuantity(1);setSelectedVariations({});
-    api.get(`/products/${slug}`).then(res=>setData(res.data)).catch(()=>navigate('/shop')).finally(()=>setLoading(false));
+    setActiveImg(0);setQuantity(1);setSelectedVariations({});
+    const fb=FALLBACK_PRODUCTS.find(p=>p.slug===slug);
+    if(fb){setData({product:{...fb,images:[`/products/${fb.slug}.webp`],short_description:fb.short_description||'',description:fb.description||''},variations:[],reviews:[],related:FALLBACK_PRODUCTS.filter(p=>p.slug!==slug&&p.category_slug===fb.category_slug)});setLoading(false);}
+    else setLoading(true);
+    api.get(`/products/${slug}`).then(res=>setData(res.data)).catch(()=>{if(!fb)navigate('/shop')}).finally(()=>setLoading(false));
   }, [slug]);
   if(loading) return(
     <div className="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-10">
@@ -55,8 +59,8 @@ export default function ProductDetailPage() {
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
           {/* Gallery */}
           <div className="space-y-3">
-            <motion.div key={activeImg} initial={{opacity:0}} animate={{opacity:1}} className="relative aspect-square rounded-2xl overflow-hidden" style={{background:'#fffbe6'}}>
-              {img?<img src={img} alt={product.name} className="w-full h-full object-cover"/>:<div className="w-full h-full flex items-center justify-center text-6xl">👔</div>}
+            <motion.div key={activeImg} initial={{opacity:0}} animate={{opacity:1}} className="relative aspect-[4/5] max-h-[720px] w-full rounded-2xl overflow-hidden" style={{background:'#fffbe6'}}>
+              {img?<img src={img} alt={product.name} className="w-full h-full object-contain object-top"/>:<div className="w-full h-full flex items-center justify-center text-6xl">👔</div>}
               {hasDiscount&&<span className="absolute top-4 left-4 badge-discount">{product.discount_percent}% OFF</span>}
             </motion.div>
             {images.length>1&&(
@@ -181,11 +185,11 @@ export default function ProductDetailPage() {
           </div>
         </div>
         {/* Related */}
-        {related.length>0&&(
+        {(related.length>0||FALLBACK_PRODUCTS.some(p=>p.slug!==product.slug&&p.category_slug===product.category_slug))&&(
           <div className="mt-10">
-            <h2 className="text-xl md:text-2xl font-bold mb-6" style={{fontFamily:"'Open Sans',serif",color:G}}>Related Products</h2>
+            <h2 className="text-xl md:text-2xl font-bold mb-6" style={{fontFamily:"'Open Sans',serif",color:G}}>আরো দেখুন — Related Products</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {related.slice(0,4).map((p,i)=><ProductCard key={p.id} product={p} index={i}/>)}
+              {(related.length?related:FALLBACK_PRODUCTS.filter(p=>p.slug!==product.slug&&p.category_slug===product.category_slug)).slice(0,8).map((p,i)=><ProductCard key={p.id} product={p} index={i}/>)}
             </div>
           </div>
         )}
