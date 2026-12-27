@@ -16,7 +16,7 @@ export default function HeroSlider() {
           </Link>
         </div>
         <div className="relative h-full min-h-[210px] sm:min-h-[320px]">
-          <img src="/products/premium-katan-jubba.jpg" alt="AYASOFYA new collection" className="absolute inset-0 w-full h-full object-cover object-top" />
+          <img src="/products/premium-katan-jubba.webp" alt="AYASOFYA new collection" className="absolute inset-0 w-full h-full object-cover object-top" />
         </div>
       </div>
       <span className="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-black/25 text-white items-center justify-center"><ChevronLeft size={18} /></span>
