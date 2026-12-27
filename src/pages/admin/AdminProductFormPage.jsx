@@ -189,6 +189,7 @@ export default function AdminProductFormPage() {
             <div className="bg-white rounded-2xl p-5 shadow-sm space-y-1">
               <h2 className="font-semibold text-gray-700 border-b pb-2 mb-3">Product Options</h2>
               <Toggle label="Published"       checked={form.is_published}  onChange={(v) => set('is_published', v)} />
+              <p className="text-xs text-gray-500 bg-[#fffbe6] border border-[#eee7d2] rounded-lg px-3 py-2">নিচে “আরো দেখুন” (Related Products): একই ক্যাটাগরির প্রডাক্ট অটো দেখাবে। যেমন Three Piece প্রডাক্টের নিচে আরো Three Piece দেখাতে চাইলে সেগুলোর ক্যাটাগরি Three Piece রাখুন। Featured চালু করলে সেগুলো আগে আসবে।</p>
               <Toggle label="Featured Product" checked={form.is_featured}   onChange={(v) => set('is_featured', v)} />
               <Toggle label="Best Seller"      checked={form.is_bestseller} onChange={(v) => set('is_bestseller', v)} />
               <Toggle label="New Arrival"      checked={form.is_new_arrival} onChange={(v) => set('is_new_arrival', v)} />
